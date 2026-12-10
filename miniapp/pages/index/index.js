@@ -6,35 +6,33 @@ Page({
     musicPlaying: false,
     scrollPercent: 0,
     cd: { days: '00', hours: '00', mins: '00', secs: '00' },
+    cdSubtitle: '每一天，都在靠近我们的家',
+    visitText: '',
     venue: '贵州省铜仁市松桃苗族自治县乌罗镇杨立掌',
     photos: [
-      { jpg: '/images/PQ4A5052.jpg', caption: '遇见你的那天，风都是甜的' },
-      { jpg: '/images/PQ4A5087.jpg', caption: '你笑起来，就是我的整个春天' },
-      { jpg: '/images/PQ4A5117.jpg', caption: '牵起手，就再也不想松开' },
-      { jpg: '/images/PQ4A5153.jpg', caption: '目光所及，都是你' },
-      { jpg: '/images/PQ4A5184.jpg', caption: '白纱、西装，和一生的约定' },
-      { jpg: '/images/PQ4A5216.jpg', caption: '你是我镜头里唯一的主角' },
-      { jpg: '/images/PQ4A5237.jpg', caption: '这一刻，全世界都安静了' },
-      { jpg: '/images/PQ4A5263.jpg', caption: '从今往后，请多指教' },
-      { jpg: '/images/PQ4A5292.jpg', caption: '我把你写进余生' },
-      { jpg: '/images/PQ4A5305.jpg', caption: '两个人，一颗心' },
-      { jpg: '/images/PQ4A5356.jpg', caption: '最温柔的一眼' },
-      { jpg: '/images/PQ4A5422.jpg', caption: '执子之手，与子偕老' },
-      { jpg: '/images/PQ4A5451.jpg', caption: '你比风景更让我心动' },
-      { jpg: '/images/PQ4A5506.jpg', caption: '慢慢靠近，慢慢变老' },
-      { jpg: '/images/PQ4A5554.jpg', caption: '一生所爱，一目了然' },
-      { jpg: '/images/PQ4A5600.jpg', caption: '我们的故事，从「囍」开始' },
+      { jpg: '/images/PQ4A5101.jpg', caption: '遇见你，是我一生最好的运气' },
+      { jpg: '/images/PQ4A5215.jpg', caption: '你一笑，我的世界就亮了' },
+      { jpg: '/images/PQ4A5229.jpg', caption: '十指相扣，余生都是你' },
+      { jpg: '/images/PQ4A5237.jpg', caption: '目光所及，都是温柔的你' },
+      { jpg: '/images/PQ4A5238.jpg', caption: '白纱与西装，是最美的约定' },
+      { jpg: '/images/PQ4A5244.jpg', caption: '你是镜头里，唯一的主角' },
+      { jpg: '/images/PQ4A5251.jpg', caption: '安静的一刻，也是心动的一刻' },
+      { jpg: '/images/PQ4A5290.jpg', caption: '从今往后，请多指教' },
+      { jpg: '/images/PQ4A5292.jpg', caption: '把你写进余生的每一页' },
+      { jpg: '/images/PQ4A5444.jpg', caption: '两颗心，从此是一个家' },
+      { jpg: '/images/PQ4A5483.jpg', caption: '执子之手，与子偕老' },
+      { jpg: '/images/PQ4A5545.jpg', caption: '慢慢靠近，慢慢到老' },
+      { jpg: '/images/PQ4A5558.jpg', caption: '我们的故事，从「囍」开始' },
     ],
     timeline: [
-      { date: '2024年10月4日 · 18:12', title: '💫 命运相遇', desc: '茫茫人海中，我们遇见了彼此。那一刻的怦然心动，是此生最美的意外。' },
-      { date: '2024年11月25日 · 18:49', title: '💕 甜蜜相恋', desc: '牵起彼此的手，许下相守的诺言。从这一天起，心有所属，爱有所归。', heart: true },
-      { date: '2025年 · 相隔千里的每一天', title: '💻 他在深圳，她在心里', desc: '他在深圳写代码，她在老家默默成长。每晚的视频通话，把一千公里的距离变成零。' },
-      { date: '2026年', title: '💍 开始筹备我们的未来', desc: '选车、拍婚纱照、规划路线、设计婚礼——每一件小事都在说同一句话：我们准备好了。', heart: true },
-      { date: '2026年12月', title: '🚗 第一辆属于我们的车', desc: '一辆属于我们两个人的SUV。它不只是车——是我们在路上的小家，是想走就走的自由。' },
-      { date: '2027年1月23日', title: '💒 步入婚姻', desc: '在家人和朋友的见证下，在生养我们的贵州山里，我们成为彼此生命中最重要的人。', heart: true },
+      { date: '2024.10.04', title: '遇见 · 一眼万年', desc: '茫茫人海里，我们遇见了彼此。', heart: true },
+      { date: '2024.11.25', title: '相爱 · 心有所属', desc: '牵起手，从此心里有了彼此。' },
+      { date: '2025', title: '相伴 · 平淡最真', desc: '一起走过的日子，都是最好的时光。' },
+      { date: '2026', title: '筹备 · 我们的未来', desc: '选车、拍婚纱照、规划路线——我们准备好了。', heart: true },
+      { date: '2027.01.23', title: '成家 · 结为夫妻', desc: '在亲友见证下，成为彼此生命里最重要的人。' },
     ],
-    groomVow: '静静，我是一个写代码的人。不擅长说漂亮话，但我把我们的每一天都记得很精确——2024年10月4日18:12遇见你，2024年11月25日18:49爱上你。我在深圳加班到深夜的时候，想到你在等我，就觉得一切都值得。我没什么大本事，但我会用一辈子，写一段只属于我们的程序，它只有一个功能：让你每天都比昨天更幸福一点点。',
-    brideVow: '亦富，谢谢你出现在我的生命里。你总说自己不浪漫，可你会记住我们相遇的每一分钟，会在加班后给我打视频，会默默存钱，计划着带我走遍全国。从今天起，你在哪，家就在哪。不管是深圳的出租屋，还是路上的SUV——有你的地方，就是我的家。',
+    groomVow: '静静，遇见你之前，我从没想过，一个人可以这么重要。我不大会说漂亮话，但我记得关于你的每一个日子，会牵着你的手，把往后平凡的每一天，都过成我们喜欢的样子。余生很长，我想和你慢慢走。',
+    brideVow: '亦富，谢谢你出现在我的生命里，把我规划进你的每一个未来。从今天起，你在哪，家就在哪。往后余生，风风雨雨，我们一起走，一起把日子过成诗。',
     blessName: '',
     blessMsg: '',
     blessings: [],
@@ -49,6 +47,7 @@ Page({
     this.startHeartRain();
     this.startCountdown();
     this.initBlessings();
+    this.recordVisit();
     // 开启分享
     wx.showShareMenu({ withShareTicket: true, menus: ['shareAppMessage', 'shareTimeline'] });
   },
@@ -75,8 +74,8 @@ Page({
   // ===== 音乐 =====
   initMusic() {
     const audio = wx.createInnerAudioContext();
-    // TODO: 替换为你们的婚礼音乐链接
-    audio.src = 'https://music.163.com/song/media/outer/url?id=5252847.mp3';
+    // 背景音乐：部署到 yyfloveyjj.cn 后生效（需在小程序后台加白该域名）/*  */
+    audio.src = 'https://yyfloveyjj.cn/music/bgm.mp3';
     audio.loop = true;
     audio.autoplay = false;
     this.data._audio = audio;
@@ -138,7 +137,7 @@ Page({
     const tick = () => {
       const diff = weddingDate - new Date();
       if (diff <= 0) {
-        this.setData({ cd: { days: '00', hours: '00', mins: '00', secs: '00' } });
+        this.setData({ cd: { days: '00', hours: '00', mins: '00', secs: '00' }, cdSubtitle: '就是今天 · 我们结婚啦 🎉' });
         if (this.data.timer) clearInterval(this.data.timer);
         return;
       }
@@ -187,33 +186,67 @@ Page({
   onNameInput(e) { this.setData({ blessName: e.detail.value }); },
   onMsgInput(e) { this.setData({ blessMsg: e.detail.value }); },
 
-  submitBlessing() {
+  fmtTime(d) {
+    const p = n => String(n).padStart(2, '0');
+    return `${d.getMonth()+1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  },
+
+  // ===== 来访记录（云开发） =====
+  async recordVisit() {
+    if (wx.getStorageSync('wedding_visit_counted')) { this.loadVisitCount(); return; }
+    wx.setStorageSync('wedding_visit_counted', '1');
+    try {
+      const db = wx.cloud.database();
+      await db.collection('counter').add({ data: { createdAt: db.serverDate() } });
+      this.loadVisitCount();
+    } catch (e) {
+      this.setData({ visitText: '' });
+    }
+  },
+
+  async loadVisitCount() {
+    try {
+      const db = wx.cloud.database();
+      const res = await db.collection('counter').count();
+      const n = res.total || 0;
+      this.setData({ visitText: '已有 ' + n + ' 位来宾 · 共同见证我们的幸福' });
+    } catch (e) {
+      this.setData({ visitText: '' });
+    }
+  },
+
+  async submitBlessing() {
     const { blessName, blessMsg } = this.data;
     if (!blessName.trim() || !blessMsg.trim()) {
       wx.showToast({ title: '请填写名字和祝福', icon: 'none' });
       return;
     }
-    const now = new Date();
-    const time = `${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-    const blessings = [{ name: blessName, msg: blessMsg, time }, ...this.data.blessings];
-    this.setData({ blessings, blessName: '', blessMsg: '' });
-    // 存本地
-    wx.setStorageSync('wedding_blessings', blessings);
-    wx.showToast({ title: '祝福已送出 💝', icon: 'success' });
+    const time = this.fmtTime(new Date());
+    try {
+      const db = wx.cloud.database();
+      await db.collection('blessing').add({ data: { name: blessName, message: blessMsg, createdAt: db.serverDate() } });
+      this.setData({
+        blessings: [{ name: blessName, msg: blessMsg, time }, ...this.data.blessings],
+        blessName: '', blessMsg: ''
+      });
+      wx.showToast({ title: '祝福已送出 💝', icon: 'success' });
+    } catch (e) {
+      wx.showToast({ title: '送出失败，请稍后再试', icon: 'none' });
+    }
   },
 
-  initBlessings() {
-    const saved = wx.getStorageSync('wedding_blessings') || [];
-    if (saved.length === 0) {
-      // 预设示例祝福
-      this.setData({ blessings: [
-        { name: '妈妈', msg: '亦富、静静，看着你们走到今天，妈妈心里高兴。以后的日子，两个人好好的。', time: '6/3 10:30' },
-        { name: '爸爸', msg: '儿子，成家了就是大人了。对静静好一点，好好过日子。', time: '6/3 10:31' },
-        { name: '深圳的同事阿杰', msg: '老杨终于结婚了！从代码到婚礼，一路看着你们走过来。祝你们新婚快乐！', time: '6/3 10:32' },
-        { name: '静静的闺蜜', msg: '静静要幸福！你找到了一个把你写进代码里的男人——这比任何情书都浪漫 💕', time: '6/3 10:33' },
-      ]});
-    } else {
-      this.setData({ blessings: saved });
+  async initBlessings() {
+    try {
+      const db = wx.cloud.database();
+      const res = await db.collection('blessing').orderBy('createdAt', 'desc').limit(50).get();
+      const blessings = res.data.map(b => ({
+        name: b.name,
+        msg: b.message,
+        time: this.fmtTime(b.createdAt ? new Date(b.createdAt) : new Date()),
+      }));
+      this.setData({ blessings });
+    } catch (e) {
+      this.setData({ blessings: [] });
     }
   },
 
@@ -223,6 +256,7 @@ Page({
       title: '杨亦富 ❤ 杨静静 | 婚礼请柬',
       desc: '2027年1月23日 · 腊月十六 · 诚邀您的见证',
       path: '/pages/index/index',
+      imageUrl: '/images/PQ4A5238.jpg',
     };
   },
 

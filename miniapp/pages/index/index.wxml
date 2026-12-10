@@ -22,17 +22,17 @@
 
 <view class="main-wrap">
 
-  <!-- 1. 封面 -->
+  <!-- 1. 封面（照片背景） -->
   <view class="scene cover-scene">
-    <view class="cover-deco">
-      <text class="lantern-icon">🏮</text>
-      <text class="lantern-icon">🏮</text>
+    <image class="cover-photo" src="/images/PQ4A5238.jpg" mode="aspectFill" />
+    <view class="cover-mask"></view>
+    <view class="cover-inner">
+      <text class="cover-label">WEDDING INVITATION</text>
+      <view class="cover-names">杨亦富<text class="cover-amp">❤</text>杨静静</view>
+      <text class="cover-date">2027 . 01 . 23</text>
+      <text class="cover-sub">始于相遇 · 忠于一生</text>
     </view>
-    <text class="shuangxi-big">囍</text>
-    <view class="names-row">杨亦富<text class="heart-beat">❤</text>杨静静</view>
-    <view class="date-badge">2027.01.23 · 腊月十六</view>
-    <text class="cover-subtitle">从深圳到铜仁，从相遇到白头</text>
-    <text class="scroll-hint">向上滑动 开启我们的故事</text>
+    <text class="cover-scroll">⌄</text>
   </view>
 
   <!-- 分隔线 -->
@@ -48,11 +48,11 @@
         <text>新郎 <text class="em">杨亦富</text> · 新娘 <text class="em">杨静静</text></text>
         <text>敬邀您参加我们的婚礼</text>
         <view class="poem">
-          <text>2024年秋，我们相遇</text>
-          <text>2027年冬，我们成家</text>
-          <text>他在深圳写代码</text>
-          <text>她在家里一天天成长</text>
-          <text>隔着千里，每一天都在靠近彼此</text>
+          <text>2024 年的秋天，我们相遇</text>
+          <text>2027 年的冬天，我们成家</text>
+          <text>从怦然心动，到决定相伴一生</text>
+          <text>每一程，都朝着彼此靠近</text>
+          <text>现在，要把这份爱，变成一辈子</text>
         </view>
         <text class="date-big">2027年1月23日</text>
         <text class="date-note">农历腊月十六 · 星期六</text>
@@ -69,7 +69,7 @@
     <view class="glass-card">
       <text class="sec-title">婚 礼 倒 计 时</text>
       <view class="ornament">❦</view>
-      <text class="sec-subtitle">每一天，都在靠近我们的家</text>
+      <text class="sec-subtitle">{{cdSubtitle}}</text>
       <view class="countdown-grid">
         <view class="cd-box"><text class="cd-num">{{cd.days}}</text><text class="cd-label">天</text></view>
         <view class="cd-box"><text class="cd-num">{{cd.hours}}</text><text class="cd-label">时</text></view>
@@ -83,7 +83,7 @@
 
   <!-- 4. 照片 · 长图全宽 -->
   <view class="scene">
-    <text class="sec-title">💑 我们的婚纱照</text>
+    <text class="sec-title">我 们 的 故 事</text>
     <view class="ornament">❦</view>
     <text class="sec-subtitle">2026年12月 · 镜头里的我们</text>
     <view class="photo-list">
@@ -167,7 +167,7 @@
     <view class="glass-card">
       <text class="sec-title">祝 福 墙</text>
       <view class="ornament">❦</view>
-      <text class="sec-subtitle">您的每一句祝福，都是我们最珍贵的礼物</text>
+      <text class="sec-subtitle">留下一句祝福，让我们的婚礼多一份见证</text>
       <view class="blessing-form">
         <input placeholder="您的名字" value="{{blessName}}" bindinput="onNameInput" maxlength="20" />
         <textarea placeholder="想对我们说的话……" value="{{blessMsg}}" bindinput="onMsgInput" maxlength="200" />
@@ -189,6 +189,7 @@
     <text class="names-sm">杨亦富 ❤ 杨静静</text>
     <text class="motto">2024.10.04 相遇 · 2024.11.25 相爱 · 2027.01.23 成家</text>
     <text class="motto motto-sm">两个人 · 一辈子</text>
+    <text class="visit-count">{{visitText}}</text>
   </view>
 
 </view>
