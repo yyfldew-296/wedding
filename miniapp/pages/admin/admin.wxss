@@ -1,0 +1,26 @@
+page { background: #FBF7F0; color: #3B2B24; }
+
+.admin { padding: 40rpx 32rpx; min-height: 100vh; box-sizing: border-box; }
+
+.center { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 75vh; }
+.loading { font-size: 30rpx; color: #6E5A50; }
+.deny { font-size: 40rpx; color: #9C6B4A; margin-bottom: 20rpx; }
+.hint { font-size: 27rpx; color: #6E5A50; letter-spacing: 2rpx; }
+.oid { font-size: 22rpx; color: #B8815A; margin-top: 32rpx; word-break: break-all; text-align: center; padding: 0 20rpx; }
+
+.stat-title { font-size: 38rpx; color: #9C6B4A; font-weight: bold; letter-spacing: 6rpx; display: block; margin-bottom: 30rpx; text-align: center; }
+
+.stat-cards { display: flex; margin-bottom: 40rpx; }
+.stat-card { flex: 1; background: #fff; border-radius: 20rpx; padding: 34rpx 20rpx; margin: 0 12rpx; text-align: center; box-shadow: 0 10rpx 30rpx rgba(140,90,55,0.08); }
+.stat-num { font-size: 60rpx; font-weight: bold; color: #9C6B4A; display: block; }
+.stat-label { font-size: 24rpx; color: #6E5A50; letter-spacing: 2rpx; margin-top: 8rpx; }
+
+.list-title { font-size: 28rpx; color: #6E5A50; letter-spacing: 2rpx; display: block; margin-bottom: 16rpx; }
+
+.person-item { background: #fff; border-radius: 16rpx; padding: 24rpx 28rpx; margin-bottom: 16rpx; display: flex; justify-content: space-between; align-items: center; }
+.person-name { font-size: 30rpx; color: #3B2B24; font-weight: bold; display: block; }
+.person-oid { font-size: 20rpx; color: #B8815A; word-break: break-all; display: block; margin-top: 4rpx; max-width: 360rpx; }
+.person-count { font-size: 26rpx; color: #9C6B4A; display: block; text-align: right; }
+.person-time { font-size: 22rpx; color: #6E5A50; display: block; text-align: right; margin-top: 4rpx; }
+
+.empty { text-align: center; color: #6E5A50; font-size: 26rpx; padding: 40rpx 0; }

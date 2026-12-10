@@ -1,12 +1,13 @@
 {
   "pages": [
-    "pages/index/index"
+    "pages/index/index",
+    "pages/admin/admin"
   ],
   "window": {
     "navigationBarTitleText": "杨亦富 & 杨静静",
-    "navigationBarBackgroundColor": "#c47a5a",
+    "navigationBarBackgroundColor": "#B8815A",
     "navigationBarTextStyle": "white",
-    "backgroundColor": "#EFC8B2"
+    "backgroundColor": "#FBF7F0"
   },
   "style": "v2",
   "sitemapLocation": "sitemap.json"

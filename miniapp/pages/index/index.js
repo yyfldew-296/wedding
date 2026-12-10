@@ -203,8 +203,9 @@ Page({
 
   // ===== 来访记录（云开发） =====
   async recordVisit() {
-    if (wx.getStorageSync('wedding_visit_counted')) { this.loadVisitCount(); return; }
-    wx.setStorageSync('wedding_visit_counted', '1');
+    // 每次启动小程序记一次（云端按 openid 自动区分「同一个人」）
+    if (app.globalData.visitCounted) { this.loadVisitCount(); return; }
+    app.globalData.visitCounted = true;
     try {
       const db = wx.cloud.database();
       await db.collection('counter').add({ data: { createdAt: db.serverDate() } });
@@ -257,6 +258,17 @@ Page({
       this.setData({ blessings });
     } catch (e) {
       this.setData({ blessings: [] });
+    }
+  },
+
+  // ===== 管理入口（点底部囍 5 次进入访客统计） =====
+  onEndXiTap() {
+    this._xiTaps = (this._xiTaps || 0) + 1;
+    if (this._xiTimer) clearTimeout(this._xiTimer);
+    this._xiTimer = setTimeout(() => { this._xiTaps = 0; }, 2000);
+    if (this._xiTaps >= 5) {
+      this._xiTaps = 0;
+      wx.navigateTo({ url: '/pages/admin/admin' });
     }
   },
 

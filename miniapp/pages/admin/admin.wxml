@@ -1,0 +1,42 @@
+<!-- 访客统计（仅管理员） -->
+<view class="admin">
+  <view wx:if="{{loading}}" class="center">
+    <text class="loading">加载中…</text>
+  </view>
+
+  <view wx:elif="{{!authorized}}" class="center">
+    <text class="deny">🔒 无权限访问</text>
+    <text class="hint">这里是新人专属的访客统计，客人看不到</text>
+    <text class="oid">你的 openid：{{openid}}</text>
+  </view>
+
+  <view wx:else>
+    <text class="stat-title">访 客 统 计</text>
+
+    <view class="stat-cards">
+      <view class="stat-card">
+        <text class="stat-num">{{stats.totalVisits}}</text>
+        <text class="stat-label">总访问次数</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-num">{{stats.uniqueVisitors}}</text>
+        <text class="stat-label">独立访客</text>
+      </view>
+    </view>
+
+    <text class="list-title">每人来访明细</text>
+    <view class="person-list">
+      <view class="person-item" wx:for="{{stats.persons}}" wx:key="openid">
+        <view class="person-left">
+          <text class="person-name">{{item.name}}</text>
+          <text class="person-oid">{{item.openid}}</text>
+        </view>
+        <view class="person-right">
+          <text class="person-count">来了 {{item.count}} 次</text>
+          <text class="person-time">最近 {{item.lastVisitText}}</text>
+        </view>
+      </view>
+      <view wx:if="{{stats.persons.length === 0}}" class="empty">暂无访问记录</view>
+    </view>
+  </view>
+</view>

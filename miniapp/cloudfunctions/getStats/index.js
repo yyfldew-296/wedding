@@ -1,0 +1,54 @@
+// 云函数：访客统计（仅管理员可看）
+const cloud = require('wx-server-sdk');
+cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
+const db = cloud.database();
+
+// 管理员 openid 白名单（杨亦富）。杨静静打开后把她的 openid 加进来即可。
+const ADMIN_OPENIDS = ['o5hto3ZsHoR-9n0Q9J7t_79If5CA'];
+
+exports.main = async (event, context) => {
+  const OPENID = context.wxContext.OPENID;
+  if (!ADMIN_OPENIDS.includes(OPENID)) {
+    return { authorized: false, openid: OPENID };
+  }
+
+  try {
+    // 所有访问记录（云函数可读 1000 条）
+    const counterRes = await db.collection('counter').limit(1000).get();
+    const visits = counterRes.data || [];
+
+    // 按 openid 分组统计
+    const map = {};
+    visits.forEach(v => {
+      const oid = v._openid || 'unknown';
+      if (!map[oid]) map[oid] = { count: 0, lastVisit: null };
+      map[oid].count++;
+      const t = v.createdAt ? new Date(v.createdAt) : null;
+      if (t && (!map[oid].lastVisit || t > map[oid].lastVisit)) map[oid].lastVisit = t;
+    });
+
+    // 祝福墙：openid -> 名字
+    const blessRes = await db.collection('blessing').limit(1000).get();
+    const nameMap = {};
+    (blessRes.data || []).forEach(b => {
+      if (b._openid && b.name) nameMap[b._openid] = b.name;
+    });
+
+    const persons = Object.keys(map).map(oid => ({
+      openid: oid,
+      name: nameMap[oid] || '未留名',
+      count: map[oid].count,
+      lastVisit: map[oid].lastVisit ? map[oid].lastVisit.getTime() : null
+    })).sort((a, b) => b.count - a.count);
+
+    return {
+      authorized: true,
+      openid: OPENID,
+      totalVisits: visits.length,
+      uniqueVisitors: persons.length,
+      persons
+    };
+  } catch (e) {
+    return { authorized: true, openid: OPENID, error: e.message || String(e) };
+  }
+};

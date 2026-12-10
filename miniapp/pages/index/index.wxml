@@ -185,7 +185,7 @@
 
   <!-- 底部 -->
   <view class="footer">
-    <text class="end-xi">囍</text>
+    <text class="end-xi" bindtap="onEndXiTap">囍</text>
     <text class="names-sm">杨亦富 ❤ 杨静静</text>
     <text class="motto">2024.10.04 相遇 · 2024.11.25 相爱 · 2027.01.23 成家</text>
     <text class="motto motto-sm">两个人 · 一辈子</text>
