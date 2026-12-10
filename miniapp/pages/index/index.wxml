@@ -30,7 +30,7 @@
       <text class="cover-label">WEDDING INVITATION</text>
       <view class="cover-names">杨亦富<text class="cover-amp">❤</text>杨静静</view>
       <text class="cover-date">2027 . 01 . 23</text>
-      <text class="cover-sub">十年同窗 · 厦门重逢 · 余生有你</text>
+      <text class="cover-sub">初三同窗 · 十年重逢 · 余生有你</text>
     </view>
     <text class="cover-scroll">⌄</text>
   </view>
@@ -44,9 +44,12 @@
     <view class="ornament">❦</view>
     <view class="story-list">
       <view class="story-item" wx:for="{{story}}" wx:key="index">
-        <image class="story-img" src="{{item.img}}" mode="aspectFill" lazy-load />
-        <text class="story-title">{{item.title}}</text>
-        <text class="story-text">{{item.text}}</text>
+        <view class="story-dot {{item.dot}}"></view>
+        <view class="story-card">
+          <image class="story-img" src="{{item.img}}" mode="aspectFill" lazy-load />
+          <text class="story-title">{{item.title}}</text>
+          <text class="story-text">{{item.text}}</text>
+        </view>
       </view>
     </view>
   </view>

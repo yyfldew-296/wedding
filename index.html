@@ -75,12 +75,18 @@ body::before {
 .ornament::before, .ornament::after { content: ''; display: inline-block; width: 44px; height: 1px; background: var(--line); vertical-align: middle; margin: 0 12px; }
 .card { width: 100%; max-width: 620px; background: var(--card); border: 1px solid rgba(255,255,255,0.7); border-radius: 20px; padding: 44px 30px; box-shadow: 0 24px 60px rgba(140,90,55,0.10); backdrop-filter: blur(6px); }
 
-/* ===== 我们的故事 ===== */
-.story-list { width: 100%; max-width: 560px; }
-.story-item { margin-bottom: 30px; }
-.story-img { width: 100%; border-radius: 16px; box-shadow: 0 18px 44px rgba(120,80,50,0.14); display: block; aspect-ratio: 4/3; object-fit: cover; }
-.story-title { font-family: var(--serif); font-size: 1.15rem; color: var(--accent-deep); letter-spacing: 3px; margin-top: 14px; }
-.story-text { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.9; margin-top: 6px; letter-spacing: 1px; }
+/* ===== 我们的故事（命运线） ===== */
+.story-list { position: relative; width: 100%; max-width: 560px; padding-left: 40px; text-align: left; }
+.story-list::before { content: ''; position: absolute; left: 12px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(180deg, var(--gold), var(--rose) 55%, var(--gold)); }
+.story-node { position: relative; margin-bottom: 32px; }
+.story-dot { position: absolute; left: -40px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); border: 2px solid #fff; box-shadow: 0 0 0 3px var(--gold-light); }
+.story-dot.break { background: #FBF7F0; border: 2px solid var(--accent); box-shadow: none; }
+.story-dot.heart { background: #D46050; border: 2px solid #fff; box-shadow: 0 0 0 3px #F6DAD4; width: 20px; height: 20px; left: -43px; top: 3px; display: flex; align-items: center; justify-content: center; }
+.story-dot.heart::after { content: '❤'; font-size: 10px; color: #fff; }
+.story-card { background: rgba(255,255,255,0.6); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+.story-img { width: 100%; border-radius: 12px; display: block; aspect-ratio: 4/3; object-fit: cover; }
+.story-title { font-family: var(--serif); font-size: 1.1rem; color: var(--accent-deep); letter-spacing: 3px; margin-top: 12px; display: block; }
+.story-text { font-size: 0.92rem; color: var(--ink-soft); line-height: 1.8; margin-top: 6px; letter-spacing: 1px; }
 .story-poem { font-family: var(--serif); color: var(--ink-soft); font-size: 1rem; line-height: 2.2; }
 
 /* ===== 倒计时 ===== */
@@ -188,7 +194,7 @@ body::before {
     <div class="cover-label">WEDDING INVITATION</div>
     <div class="cover-names">杨亦富<span class="amp">❤</span>杨静静</div>
     <div class="cover-date">2027 . 01 . 23</div>
-    <div class="cover-sub">十年同窗 · 厦门重逢 · 余生有你</div>
+    <div class="cover-sub">初三同窗 · 十年重逢 · 余生有你</div>
   </div>
   <div class="cover-scroll">⌄</div>
 </section>
@@ -229,8 +235,8 @@ body::before {
     <div class="sec-title">爱 的 旅 程</div>
     <div class="ornament">❦</div>
     <div class="timeline">
-      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">初中</div><div class="tl-title">同窗三年</div><div class="tl-desc">同一间教室，三年，我们却没有说过一句话。</div></div>
-      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">十年</div><div class="tl-title">各自长大</div><div class="tl-desc">两条平行线，各自走了十年。</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">初三</div><div class="tl-title">同窗那年</div><div class="tl-desc">同一间教室，一句话也没说过。</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">十年</div><div class="tl-title">无联系</div><div class="tl-desc">两条平行线，各自走了十年，没有任何联系。</div></div>
       <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">2024.10.04</div><div class="tl-title">厦门重逢</div><div class="tl-desc">她推门进来的那一秒，命运转了弯。</div></div>
       <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">2024.11.25</div><div class="tl-title">相爱</div><div class="tl-desc">从「在一起」开始，心有所属。</div></div>
       <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">2027.01.23</div><div class="tl-title">成家</div><div class="tl-desc">在亲友见证下，结为夫妻。</div></div>
@@ -247,7 +253,7 @@ body::before {
       <div class="vow-card">
         <div class="vow-label">🤵 新郎</div>
         <div class="vow-name">杨亦富</div>
-        <div class="vow-text">静静，初中三年我们没说过一句话，可十年后厦门重逢的那一刻，我就知道——这次不能再错过了。庙里那支「大吉」签，是我这辈子最虔诚的一次许愿。往后我会像那天递椰子水一样，把所有的温柔都给你。余生，换我来守护你。</div>
+        <div class="vow-text">静静，初三那年我们没说过一句话，可十年后厦门重逢的那一刻，我就知道——这次不能再错过了。庙里那支「大吉」签，是我这辈子最虔诚的一次许愿。往后我会像那天递椰子水一样，把所有的温柔都给你。余生，换我来守护你。</div>
       </div>
       <div class="vow-card">
         <div class="vow-label">👰 新娘</div>
@@ -295,7 +301,7 @@ body::before {
 <div class="footer">
   <div class="end-xi">囍</div>
   <p class="names">杨亦富 ❤ 杨静静</p>
-  <p class="motto">初中同窗 · 十年未见 · 厦门重逢 · 2027.01.23 成家</p>
+  <p class="motto">初三同窗 · 十年未见 · 厦门重逢 · 2027.01.23 成家</p>
   <p class="visit-count" id="visit-count"></p>
 </div>
 
@@ -324,11 +330,12 @@ if (ENV_ID && typeof cloudbase !== 'undefined') {
 
 // ==================== 我们的故事 ====================
 const STORY = [
-  { img: 'photos/story-school.jpg', title: '初中 · 同窗', text: '同一间教室，三年，我们却没有说过一句话。' },
-  { img: 'photos/story-xiamen.jpg', title: '十年 · 厦门重逢', text: '2024 年国庆，厦门。她推门进来的那一秒，命运转了弯。' },
-  { img: 'photos/story-lot.jpg', title: '庙里 · 大吉', text: '庙里求签，我求得一支「大吉」——我想跟她有一段姻缘。' },
-  { img: 'photos/story-gift.jpg', title: '温柔 · 心动', text: '递过去的那杯椰子水，让她第一次觉得：这个人，可以依赖。' },
-  { img: 'photos/story-anniversary.jpg', title: '相爱 · 100天', text: '2024 年 11 月 25 日，我们在一起。此后的每一天，都是纪念日。' },
+  { img: 'photos/story-school.jpg', title: '初三 · 那年', text: '初三那年，我们在一间教室，一句话也没说过。', dot: '' },
+  { img: 'photos/story-letter.jpg', title: '十年 · 无联系', text: '两条平行线，各自走了十年，没有任何联系。', dot: 'break' },
+  { img: 'photos/story-xiamen.jpg', title: '厦门 · 命运转弯', text: '2024.10.04 18:12，她推门进来的那一秒，命运转了弯。我把回程的高铁改签了。', dot: 'heart' },
+  { img: 'photos/story-lot.jpg', title: '庙里 · 大吉', text: '庙里求签，我求得一支「大吉」——「我想跟她有一段姻缘。」', dot: '' },
+  { img: 'photos/story-gift.jpg', title: '温柔 · 心动', text: '递过去的那杯椰子水，让她第一次觉得：这个人，可以依赖。', dot: '' },
+  { img: 'photos/story-anniversary.jpg', title: '相爱 · 100天', text: '2024.11.25，我们在一起。此后每一天，都是纪念日。', dot: '' },
 ];
 
 const PHOTOS = [
@@ -360,10 +367,13 @@ observeReveals();
 function renderStory() {
   const list = document.getElementById('story-list');
   list.innerHTML = STORY.map(s => `
-    <div class="story-item reveal">
-      <img class="story-img" src="${s.img}" alt="${s.title}" loading="lazy">
-      <div class="story-title">${s.title}</div>
-      <div class="story-text">${s.text}</div>
+    <div class="story-node reveal">
+      <div class="story-dot ${s.dot}"></div>
+      <div class="story-card">
+        <img class="story-img" src="${s.img}" alt="${s.title}" loading="lazy">
+        <div class="story-title">${s.title}</div>
+        <div class="story-text">${s.text}</div>
+      </div>
     </div>
   `).join('');
   observeReveals(list);

@@ -53,10 +53,16 @@ page { background: linear-gradient(180deg, #FBF7F0 0%, #F8ECE1 45%, #F4E4D4 100%
 .cover-scroll { position: absolute; bottom: 56rpx; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.9); font-size: 44rpx; z-index: 2; animation: hintPulse 2s ease-in-out infinite; }
 @keyframes hintPulse { 0%,100% { opacity: 0.3; } 50% { opacity: 0.8; } }
 
-/* === 我们的故事 === */
-.story-list { width: 100%; max-width: 640rpx; }
-.story-item { margin-bottom: 40rpx; }
-.story-img { width: 100%; height: 420rpx; border-radius: 20rpx; box-shadow: 0 16rpx 44rpx rgba(120,80,50,0.14); }
+/* === 我们的故事（命运线） === */
+.story-list { position: relative; width: 100%; max-width: 640rpx; text-align: left; }
+.story-list::before { content: ''; position: absolute; left: 24rpx; top: 8rpx; bottom: 8rpx; width: 3rpx; background: linear-gradient(180deg, #C9A15C, #D8A48C 55%, #C9A15C); }
+.story-item { position: relative; padding-left: 76rpx; margin-bottom: 48rpx; }
+.story-dot { position: absolute; left: 13rpx; top: 8rpx; width: 22rpx; height: 22rpx; border-radius: 50%; background: #C9A15C; border: 4rpx solid #fff; box-shadow: 0 0 0 4rpx #F0E2C8; z-index: 2; display: flex; align-items: center; justify-content: center; }
+.story-dot.break { background: #FBF7F0; border: 4rpx solid #B8815A; box-shadow: none; }
+.story-dot.heart { background: #D46050; box-shadow: 0 0 0 4rpx #F6DAD4; width: 28rpx; height: 28rpx; left: 10rpx; top: 5rpx; }
+.story-dot.heart::after { content: '❤'; font-size: 16rpx; color: #fff; }
+.story-card { background: rgba(255,255,255,0.7); border: 2rpx solid rgba(255,255,255,0.8); border-radius: 20rpx; padding: 20rpx; }
+.story-img { width: 100%; height: 420rpx; border-radius: 16rpx; box-shadow: 0 16rpx 44rpx rgba(120,80,50,0.14); }
 .story-title { font-size: 32rpx; color: #9C6B4A; letter-spacing: 4rpx; margin-top: 20rpx; display: block; }
 .story-text { font-size: 28rpx; color: #6E5A50; line-height: 1.9; margin-top: 8rpx; letter-spacing: 2rpx; }
 
