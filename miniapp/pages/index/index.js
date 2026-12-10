@@ -217,9 +217,9 @@ Page({
 
   async loadVisitCount() {
     try {
-      const db = wx.cloud.database();
-      const res = await db.collection('counter').count();
-      const n = res.total || 0;
+      const res = await wx.cloud.callFunction({ name: 'getStats' });
+      const data = res.result || {};
+      const n = data.uniqueVisitors || 0;
       this.setData({ visitText: '已有 ' + n + ' 位来宾 · 共同见证我们的幸福' });
     } catch (e) {
       this.setData({ visitText: '' });

@@ -1,4 +1,4 @@
-// 云函数：访客统计（仅管理员可看）
+// 云函数：访客统计（总次数/独立访客公开；每人明细仅管理员可见）
 const cloud = require('wx-server-sdk');
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
@@ -7,10 +7,9 @@ const db = cloud.database();
 const ADMIN_OPENIDS = ['o5hto3ZsHoR-9n0Q9J7t_79If5CA'];
 
 exports.main = async (event, context) => {
-  const OPENID = context.wxContext.OPENID;
-  if (!ADMIN_OPENIDS.includes(OPENID)) {
-    return { authorized: false, openid: OPENID };
-  }
+  const wxContext = cloud.getWXContext();
+  const OPENID = wxContext.OPENID;
+  const authorized = ADMIN_OPENIDS.includes(OPENID);
 
   try {
     // 所有访问记录（云函数可读 1000 条）
@@ -42,13 +41,13 @@ exports.main = async (event, context) => {
     })).sort((a, b) => b.count - a.count);
 
     return {
-      authorized: true,
+      authorized,
       openid: OPENID,
       totalVisits: visits.length,
       uniqueVisitors: persons.length,
-      persons
+      persons: authorized ? persons : null   // 明细仅管理员可见
     };
   } catch (e) {
-    return { authorized: true, openid: OPENID, error: e.message || String(e) };
+    return { authorized, openid: OPENID, totalVisits: 0, uniqueVisitors: 0, persons: null, error: e.message || String(e) };
   }
 };
