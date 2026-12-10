@@ -51,7 +51,7 @@
           <text>2024年秋，我们相遇</text>
           <text>2027年冬，我们成家</text>
           <text>他在深圳写代码</text>
-          <text>她在家里默默成长</text>
+          <text>她在家里一天天成长</text>
           <text>隔着千里，每一天都在靠近彼此</text>
         </view>
         <text class="date-big">2027年1月23日</text>
@@ -83,8 +83,9 @@
 
   <!-- 4. 照片 · 长图全宽 -->
   <view class="scene">
-    <text class="sec-title">💑 我们的日常</text>
+    <text class="sec-title">💑 我们的婚纱照</text>
     <view class="ornament">❦</view>
+    <text class="sec-subtitle">2026年12月 · 镜头里的我们</text>
     <view class="photo-list">
       <view class="photo-full" wx:for="{{photos}}" wx:key="index" bindtap="previewPhoto" data-idx="{{index}}">
         <image src="{{item.jpg}}" mode="widthFix" class="photo-full-img" lazy-load />

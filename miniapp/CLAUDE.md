@@ -11,7 +11,7 @@ miniapp/
 ├── app.wxss            # 全局样式
 ├── project.config.json # 微信开发者工具配置
 ├── sitemap.json        # 站点地图
-├── images/             # 照片资源（WebP格式，12张）
+├── images/             # 照片资源（JPG格式，16张）
 └── pages/index/        # 主页面
     ├── index.wxml       # 页面结构
     ├── index.wxss       # 页面样式
@@ -21,8 +21,8 @@ miniapp/
 
 ## 技术要点
 
-- **包体积**: 1.3MB（限制2MB）
-- **图片格式**: WebP（小程序基础库 3.3.4 支持）
+- **包体积**: ~0.66MB（限制2MB）
+- **图片格式**: JPG（通用格式，兼容性最佳）
 - **CSS 兼容**: 不使用 `var()`、`column-count`、`:not()`、`filter`
 - **按钮**: 所有 `<button>` 需加 `::after { border: none }` 消除默认样式
 
@@ -49,7 +49,7 @@ miniapp/
 
 照片数组在 `pages/index/index.js` 的 `photos` 字段，格式：
 ```js
-{ jpg: '/images/文件名.webp', caption: '照片标题' }
+{ jpg: '/images/文件名.jpg', caption: '照片标题' }
 ```
 替换 `/images/` 目录下的文件后，更新此数组即可。
 
