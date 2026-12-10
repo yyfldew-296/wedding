@@ -793,7 +793,7 @@ main { position: relative; z-index: 2; }
             2024年秋，我们相遇<br>
             2027年冬，我们成家<br>
             两年多的日子里<br>
-            他在深圳写代码，她在家里默默成长<br>
+            他在深圳写代码，她在家里一天天成长<br>
             隔着千里，每一天都在靠近彼此
           </span>
           <p style="margin-top:10px;"><em>2027年1月23日</em></p>
@@ -826,11 +826,12 @@ main { position: relative; z-index: 2; }
   <section class="section">
     <div class="card-3d reveal" id="card-photos">
       <div class="card-3d-inner">
-        <div class="ribbon-title">💑 我们的日常</div>
+        <div class="ribbon-title">💑 我们的婚纱照</div>
+        <div class="section-subtitle" style="margin-bottom:18px;">2026年12月 · 镜头里的我们</div>
         <div class="photo-wall" id="photo-wall">
-          <!-- 照片通过JS动态加载，把你和静静的日常照放进来 -->
+          <!-- 照片通过JS动态加载 -->
         </div>
-        <p class="photo-hint">📸 点击照片看大图 · </p>
+        <p class="photo-hint">📸 点击照片看大图</p>
       </div>
     </div>
   </section>
@@ -871,7 +872,7 @@ main { position: relative; z-index: 2; }
             <div class="tl-card">
               <div class="tl-date">2026年</div>
               <div class="tl-title">💍 开始筹备我们的未来</div>
-              <div class="tl-desc">选车、规划路线、设计婚礼——每一件小事都在说同一句话："我们准备好了。"</div>
+              <div class="tl-desc">选车、拍婚纱照、规划路线、设计婚礼——每一件小事都在说同一句话："我们准备好了。"</div>
             </div>
           </div>
           <div class="tl-item reveal">
@@ -1019,21 +1020,24 @@ main { position: relative; z-index: 2; }
 // ==================== 核心配置 ====================
 const WEDDING_DATE = new Date('2027-01-23T10:18:00');
 
-// ==================== 照片数据（替换为你和静静的日常照！） ====================
-// 💡 共12张日常照，WebP优先（体积小50%），JPG兜底
+// ==================== 照片数据（2026年12月婚纱照 · 精选16张） ====================
 const PHOTOS = [
-  { webp: '图片/微信图片_20260603110032_52_40.webp', jpg: '图片/微信图片_20260603110032_52_40.jpg', caption: '2024年秋 · 初见' },
-  { webp: '图片/微信图片_20260603110034_53_40.webp', jpg: '图片/微信图片_20260603110034_53_40.jpg', caption: '在一起的那天' },
-  { webp: '图片/微信图片_20260603110037_54_40.webp', jpg: '图片/微信图片_20260603110037_54_40.jpg', caption: '他的镜头里全是我' },
-  { webp: '图片/微信图片_20260603110040_55_40.webp', jpg: '图片/微信图片_20260603110040_55_40.jpg', caption: '他在深圳，每晚视频' },
-  { webp: '图片/微信图片_20260603110042_56_40.webp', jpg: '图片/微信图片_20260603110042_56_40.jpg', caption: '周末约会' },
-  { webp: '图片/微信图片_20260603110044_57_40.webp', jpg: '图片/微信图片_20260603110044_57_40.jpg', caption: '一起做饭的日常' },
-  { webp: '图片/微信图片_20260603110047_58_40.webp', jpg: '图片/微信图片_20260603110047_58_40.jpg', caption: '最幸福的一刻' },
-  { webp: '图片/微信图片_20260603110049_59_40.webp', jpg: '图片/微信图片_20260603110049_59_40.jpg', caption: '他说"嫁给我"' },
-  { webp: '图片/微信图片_20260603110054_61_40.webp', jpg: '图片/微信图片_20260603110054_61_40.jpg', caption: '我们一起选车' },
-  { webp: '图片/微信图片_20260603110055_62_40.webp', jpg: '图片/微信图片_20260603110055_62_40.jpg', caption: '甜蜜日常' },
-  { webp: '图片/微信图片_20260603110058_63_40.webp', jpg: '图片/微信图片_20260603110058_63_40.jpg', caption: '在一起就很好' },
-  { webp: '图片/3545d5bb-00d9-4841-bd7b-8dc1fa61e224.webp', jpg: '图片/3545d5bb-00d9-4841-bd7b-8dc1fa61e224.jpg', caption: '我们的请柬' },
+  { src: 'photos/PQ4A5052.jpg', caption: '遇见你的那天，风都是甜的' },
+  { src: 'photos/PQ4A5087.jpg', caption: '你笑起来，就是我的整个春天' },
+  { src: 'photos/PQ4A5117.jpg', caption: '牵起手，就再也不想松开' },
+  { src: 'photos/PQ4A5153.jpg', caption: '目光所及，都是你' },
+  { src: 'photos/PQ4A5184.jpg', caption: '白纱、西装，和一生的约定' },
+  { src: 'photos/PQ4A5216.jpg', caption: '你是我镜头里唯一的主角' },
+  { src: 'photos/PQ4A5237.jpg', caption: '这一刻，全世界都安静了' },
+  { src: 'photos/PQ4A5263.jpg', caption: '从今往后，请多指教' },
+  { src: 'photos/PQ4A5292.jpg', caption: '我把你写进余生' },
+  { src: 'photos/PQ4A5305.jpg', caption: '两个人，一颗心' },
+  { src: 'photos/PQ4A5356.jpg', caption: '最温柔的一眼' },
+  { src: 'photos/PQ4A5422.jpg', caption: '执子之手，与子偕老' },
+  { src: 'photos/PQ4A5451.jpg', caption: '你比风景更让我心动' },
+  { src: 'photos/PQ4A5506.jpg', caption: '慢慢靠近，慢慢变老' },
+  { src: 'photos/PQ4A5554.jpg', caption: '一生所爱，一目了然' },
+  { src: 'photos/PQ4A5600.jpg', caption: '我们的故事，从「囍」开始' },
 ];
 let currentPhotoIdx = 0;
 
@@ -1049,8 +1053,7 @@ function renderPhotoWall() {
   const wall = document.getElementById('photo-wall');
   wall.innerHTML = PHOTOS.map((p, i) => `
     <div class="photo-frame reveal" onclick="openLightbox(${i})">
-		<img src="${p.src}" alt="${p.caption}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:1px;opacity:0;transition:opacity 0.5s ease;">
-      </picture>
+      <img src="${p.src}" alt="${p.caption}" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:1px;">
       <div class="photo-caption">${p.caption}</div>
     </div>
   `).join('');
@@ -1081,7 +1084,7 @@ function navLightbox(dir) {
 }
 function updateLightbox() {
   const p = PHOTOS[currentPhotoIdx];
-  document.getElementById('lb-img').src = p.jpg;
+  document.getElementById('lb-img').src = p.src;
   document.getElementById('lb-caption').textContent = p.caption;
   document.getElementById('lb-counter').textContent = `${currentPhotoIdx + 1} / ${PHOTOS.length}`;
 }
