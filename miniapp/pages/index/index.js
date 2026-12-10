@@ -74,11 +74,21 @@ Page({
   // ===== 音乐 =====
   initMusic() {
     const audio = wx.createInnerAudioContext();
-    // 背景音乐：部署到 yyfloveyjj.cn 后生效（需在小程序后台加白该域名）/*  */
-    audio.src = 'https://yyfloveyjj.cn/music/bgm.mp3';
     audio.loop = true;
     audio.autoplay = false;
     this.data._audio = audio;
+    // 背景音乐：云存储文件（动态取临时链接，避免硬编码会过期的 URL）
+    const fileID = 'cloud://test-1-d6g0l7kz6a6b42bf2.7465-test-1-d6g0l7kz6a6b42bf2-1557035142/music/bgm.mp3';
+    wx.cloud.getTempFileURL({
+      fileList: [fileID],
+      success: (res) => {
+        const url = res.fileList && res.fileList[0] && res.fileList[0].tempFileURL;
+        audio.src = url || 'https://yyfloveyjj.cn/music/bgm.mp3';
+      },
+      fail: () => {
+        audio.src = 'https://yyfloveyjj.cn/music/bgm.mp3';
+      }
+    });
   },
 
   toggleMusic() {
