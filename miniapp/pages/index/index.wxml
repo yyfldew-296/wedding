@@ -24,13 +24,13 @@
 
   <!-- 1. 封面（照片背景） -->
   <view class="scene cover-scene">
-    <image class="cover-photo" src="/images/PQ4A5238.jpg" mode="aspectFill" />
+    <image class="cover-photo" src="/images/cover.jpg" mode="aspectFill" />
     <view class="cover-mask"></view>
     <view class="cover-inner">
       <text class="cover-label">WEDDING INVITATION</text>
       <view class="cover-names">杨亦富<text class="cover-amp">❤</text>杨静静</view>
       <text class="cover-date">2027 . 01 . 23</text>
-      <text class="cover-sub">始于相遇 · 忠于一生</text>
+      <text class="cover-sub">十年同窗 · 厦门重逢 · 余生有你</text>
     </view>
     <text class="cover-scroll">⌄</text>
   </view>
@@ -38,26 +38,15 @@
   <!-- 分隔线 -->
   <view class="divider"><text>❦</text></view>
 
-  <!-- 2. 邀请语 -->
+  <!-- 2. 我们的故事 -->
   <view class="scene">
-    <view class="glass-card">
-      <text class="sec-title">喜 邀 您</text>
-      <view class="ornament">❦</view>
-      <view class="invite-text">
-        <text class="invite-headline">我们要结婚啦</text>
-        <text>新郎 <text class="em">杨亦富</text> · 新娘 <text class="em">杨静静</text></text>
-        <text>敬邀您参加我们的婚礼</text>
-        <view class="poem">
-          <text>2024 年的秋天，我们相遇</text>
-          <text>2027 年的冬天，我们成家</text>
-          <text>从怦然心动，到决定相伴一生</text>
-          <text>每一程，都朝着彼此靠近</text>
-          <text>现在，要把这份爱，变成一辈子</text>
-        </view>
-        <text class="date-big">2027年1月23日</text>
-        <text class="date-note">农历腊月十六 · 星期六</text>
-        <text>贵州省铜仁市松桃苗族自治县乌罗镇</text>
-        <text class="sub-note">恭候您的到来，见证我们的幸福</text>
+    <text class="sec-title">我 们 的 故 事</text>
+    <view class="ornament">❦</view>
+    <view class="story-list">
+      <view class="story-item" wx:for="{{story}}" wx:key="index">
+        <image class="story-img" src="{{item.img}}" mode="aspectFill" lazy-load />
+        <text class="story-title">{{item.title}}</text>
+        <text class="story-text">{{item.text}}</text>
       </view>
     </view>
   </view>
@@ -83,7 +72,7 @@
 
   <!-- 4. 照片 · 长图全宽 -->
   <view class="scene">
-    <text class="sec-title">我 们 的 故 事</text>
+    <text class="sec-title">我 们 的 婚 纱 照</text>
     <view class="ornament">❦</view>
     <text class="sec-subtitle">2026年12月 · 镜头里的我们</text>
     <view class="photo-list">

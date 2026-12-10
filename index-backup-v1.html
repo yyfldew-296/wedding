@@ -1,0 +1,721 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>杨亦富 ❤ 杨静静 | 婚礼请柬</title>
+<meta name="description" content="2027年1月23日（农历腊月十六），杨亦富与杨静静将在贵州铜仁松桃举行婚礼，期待您的见证。">
+<meta name="keywords" content="婚礼请柬,杨亦富,杨静静,结婚,贵州,铜仁,松桃">
+<meta property="og:title" content="杨亦富 ❤ 杨静静 | 婚礼请柬">
+<meta property="og:description" content="2027年1月23日 · 农历腊月十六 · 贵州铜仁松桃 · 期待您的见证">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yyfloveyjj.cn">
+<meta property="og:image" content="https://yyfloveyjj.cn/photos/PQ4A5238.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="亦富与静静的婚礼">
+<meta itemprop="name" content="杨亦富 ❤ 杨静静 | 婚礼请柬">
+<meta itemprop="description" content="2027年1月23日 · 腊月十六 · 期待您的见证">
+<!-- 微信云开发 Web SDK（记录来访 + 祝福墙） -->
+<script src="https://static.cloudbase.net/cloudbase-js-sdk/latest/cloudbase.full.js"></script>
+<style>
+/* ================================================================
+   婚礼请柬 — 杨亦富 ❤ 杨静静 | 2026 减法微交互版
+   文案: 搜索 COPY | 照片: 搜索 PHOTOS | 后端: 搜索 LEANCLOUD
+   ================================================================ */
+:root {
+  --bg: #FBF7F0;
+  --bg-warm: #F6E7DA;
+  --bg-deep: #EFD9C8;
+  --ink: #3B2B24;
+  --ink-soft: #6E5A50;
+  --accent: #B8815A;
+  --accent-deep: #9C6B4A;
+  --gold: #C9A15C;
+  --gold-light: #F0E2C8;
+  --rose: #D8A48C;
+  --card: rgba(255,255,255,0.74);
+  --line: rgba(184,129,90,0.22);
+  --serif: 'Noto Serif SC', 'STSong', 'Songti SC', 'KaiTi', serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ===== 背景渐变 + 柔和光斑 ===== */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse at 15% 8%, rgba(216,164,140,0.16) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 30%, rgba(201,161,92,0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgba(216,164,140,0.14) 0%, transparent 60%),
+    linear-gradient(180deg, #FBF7F0 0%, #F8ECE1 45%, #F4E4D4 100%);
+}
+
+/* ===== 音乐按钮 ===== */
+.music-btn {
+  position: fixed; top: 18px; right: 18px; z-index: 1000;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: rgba(255,255,255,0.8); border: 1px solid var(--line);
+  box-shadow: 0 6px 20px rgba(120,80,50,0.12);
+  font-size: 20px; cursor: pointer; color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(8px);
+}
+.music-btn.playing { animation: spin 4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== 进度条 ===== */
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 1001;
+  background: transparent;
+}
+.progress-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--rose), var(--gold));
+  transition: width 0.25s ease;
+}
+
+/* ===== 区块 ===== */
+.section {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 72px 24px;
+  position: relative;
+}
+
+/* ===== 封面 ===== */
+.cover { position: relative; overflow: hidden; padding: 0; }
+.cover-photo {
+  position: absolute; inset: 0;
+  background-image: url('photos/PQ4A5238.jpg');
+  background-size: cover; background-position: center 22%;
+  filter: brightness(0.92);
+}
+.cover-mask {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(60,35,25,0.18) 0%, rgba(60,35,25,0.05) 40%, rgba(59,43,36,0.55) 100%);
+}
+.cover-inner {
+  position: relative; z-index: 2; padding: 0 28px;
+  display: flex; flex-direction: column; align-items: center;
+}
+.cover-label {
+  font-family: var(--serif); color: rgba(255,255,255,0.92);
+  letter-spacing: 8px; font-size: 0.85rem; margin-bottom: 20px;
+}
+.cover-names {
+  font-family: var(--serif); color: #fff;
+  font-size: clamp(2rem, 8vw, 3.4rem); letter-spacing: 10px;
+  text-shadow: 0 2px 24px rgba(0,0,0,0.25);
+}
+.cover-names .amp { color: var(--gold-light); font-size: 0.6em; margin: 0 8px; }
+.cover-date {
+  margin-top: 18px; color: var(--gold-light);
+  letter-spacing: 6px; font-size: 1.05rem;
+  font-family: var(--serif);
+}
+.cover-sub {
+  margin-top: 10px; color: rgba(255,255,255,0.85);
+  letter-spacing: 4px; font-size: 0.9rem;
+}
+.cover-scroll {
+  position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%);
+  color: rgba(255,255,255,0.9); z-index: 2;
+  font-size: 1.6rem; animation: floaty 2s ease-in-out infinite;
+}
+@keyframes floaty { 0%,100% { transform: translate(-50%,0); } 50% { transform: translate(-50%,10px); } }
+
+/* ===== 标题体系 ===== */
+.sec-title {
+  font-family: var(--serif); font-size: 1.7rem; color: var(--accent-deep);
+  letter-spacing: 10px; margin-bottom: 12px;
+}
+.sec-sub { font-size: 0.9rem; color: var(--ink-soft); letter-spacing: 3px; }
+.ornament { color: var(--gold); font-size: 1.1rem; margin: 14px 0; }
+.ornament::before, .ornament::after {
+  content: ''; display: inline-block; width: 44px; height: 1px;
+  background: var(--line); vertical-align: middle; margin: 0 12px;
+}
+
+/* ===== 卡片 ===== */
+.card {
+  width: 100%; max-width: 620px;
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 20px;
+  padding: 44px 30px;
+  box-shadow: 0 24px 60px rgba(140,90,55,0.10);
+  backdrop-filter: blur(6px);
+}
+
+/* ===== 邀请语 ===== */
+.invite-headline { font-family: var(--serif); font-size: 1.4rem; color: var(--accent-deep); letter-spacing: 8px; margin-bottom: 20px; }
+.invite-names { font-size: 1.05rem; color: var(--ink); letter-spacing: 2px; }
+.invite-names em { font-style: normal; font-weight: 600; color: var(--accent); }
+.poem {
+  font-family: var(--serif); color: var(--ink-soft);
+  font-size: 1.02rem; line-height: 2.3; margin: 24px 0;
+}
+.invite-date { font-family: var(--serif); font-size: 1.5rem; color: var(--accent); letter-spacing: 4px; margin-top: 10px; }
+.invite-date-note { font-size: 0.88rem; color: var(--ink-soft); letter-spacing: 2px; margin-top: 6px; }
+.invite-venue { font-size: 0.95rem; color: var(--ink-soft); letter-spacing: 1px; margin-top: 16px; }
+
+/* ===== 倒计时 ===== */
+.countdown-grid { display: flex; justify-content: center; gap: 12px; margin-top: 26px; }
+.cd-box {
+  min-width: 74px; padding: 18px 10px;
+  background: linear-gradient(180deg, #fffdf9, #fdf3e7);
+  border: 1px solid var(--line); border-radius: 14px;
+}
+.cd-num {
+  font-family: var(--serif); font-size: 2.3rem; font-weight: 700;
+  color: var(--accent-deep); line-height: 1;
+}
+.cd-label { font-size: 0.78rem; color: var(--ink-soft); letter-spacing: 3px; margin-top: 8px; }
+
+/* ===== 照片墙（全宽竖图） ===== */
+.photo-list { width: 100%; max-width: 560px; }
+.photo-item {
+  position: relative; margin-bottom: 22px; border-radius: 16px; overflow: hidden;
+  box-shadow: 0 18px 44px rgba(120,80,50,0.14);
+  cursor: pointer;
+}
+.photo-item img { width: 100%; display: block; aspect-ratio: 3/4; object-fit: cover; transition: transform 0.6s ease; }
+.photo-item:hover img { transform: scale(1.04); }
+.photo-cap {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 40px 20px 16px;
+  background: linear-gradient(transparent, rgba(40,25,18,0.55));
+  color: #fff; font-size: 0.9rem; letter-spacing: 2px; text-align: left;
+  font-family: var(--serif);
+}
+.photo-hint { font-size: 0.8rem; color: var(--ink-soft); margin-top: 4px; letter-spacing: 2px; }
+
+/* ===== 时间线 ===== */
+.timeline { position: relative; padding: 12px 0; width: 100%; text-align: left; }
+.timeline::before {
+  content: ''; position: absolute; left: 15px; top: 8px; bottom: 8px; width: 2px;
+  background: linear-gradient(180deg, transparent, var(--rose), transparent);
+}
+.tl-item { position: relative; padding: 0 0 26px 48px; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-dot {
+  position: absolute; left: 9px; top: 4px; width: 14px; height: 14px;
+  border-radius: 50%; background: var(--gold); border: 2px solid #fff;
+  box-shadow: 0 0 0 3px var(--gold-light);
+}
+.tl-date { font-size: 0.8rem; color: var(--accent); letter-spacing: 2px; }
+.tl-title { font-family: var(--serif); font-size: 1.12rem; color: var(--ink); margin: 4px 0; }
+.tl-desc { font-size: 0.92rem; color: var(--ink-soft); line-height: 1.8; }
+
+/* ===== 誓言 ===== */
+.vows-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; }
+.vow-card {
+  background: rgba(255,255,255,0.6); border: 1px solid var(--line);
+  border-radius: 16px; padding: 26px 20px;
+}
+.vow-label { font-size: 0.82rem; color: var(--accent); letter-spacing: 4px; }
+.vow-name { font-family: var(--serif); font-size: 1.3rem; color: var(--accent-deep); margin: 10px 0 14px; }
+.vow-text { font-size: 0.9rem; color: var(--ink); line-height: 2.0; font-family: var(--serif); }
+
+/* ===== 详情 ===== */
+.detail-list { width: 100%; text-align: left; }
+.d-row { display: flex; align-items: flex-start; padding: 13px 0; border-bottom: 1px dashed var(--line); }
+.d-row:last-child { border: none; }
+.d-icon { font-size: 1.3rem; margin-right: 14px; }
+.d-label { color: var(--accent); font-weight: 600; letter-spacing: 2px; width: 78px; flex-shrink: 0; }
+.d-val { color: var(--ink); letter-spacing: 1px; }
+.detail-btns { display: flex; gap: 14px; justify-content: center; margin-top: 24px; }
+.btn { border: none; cursor: pointer; font-family: inherit; letter-spacing: 3px; font-size: 0.95rem; padding: 13px 30px; border-radius: 50px; transition: all 0.25s; }
+.btn-solid { background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: #fff; box-shadow: 0 8px 24px rgba(156,107,74,0.3); }
+.btn-solid:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(156,107,74,0.4); }
+.btn-ghost { background: rgba(255,255,255,0.7); color: var(--accent); border: 1px solid var(--accent); }
+.btn-ghost:hover { background: var(--accent); color: #fff; }
+
+/* ===== 祝福墙 ===== */
+.blessing-form { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 460px; }
+.blessing-form input, .blessing-form textarea {
+  width: 100%; padding: 13px 16px; border: 1px solid var(--line); border-radius: 12px;
+  font-family: inherit; font-size: 0.95rem; background: rgba(255,255,255,0.72);
+  color: var(--ink); outline: none; transition: border 0.25s, box-shadow 0.25s;
+}
+.blessing-form input:focus, .blessing-form textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(184,129,90,0.12); }
+.blessing-form textarea { min-height: 90px; resize: vertical; }
+.btn-submit { background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: #fff; border: none; border-radius: 50px; padding: 14px 40px; font-size: 1rem; letter-spacing: 4px; cursor: pointer; font-family: inherit; box-shadow: 0 8px 24px rgba(156,107,74,0.3); transition: all 0.25s; }
+.btn-submit:hover { transform: translateY(-2px); }
+.blessing-list { width: 100%; max-width: 520px; margin-top: 24px; text-align: left; }
+.blessing-item {
+  background: rgba(255,255,255,0.6); border: 1px solid var(--line);
+  border-radius: 12px; padding: 14px 18px; margin: 10px 0;
+}
+.b-name { color: var(--accent-deep); font-weight: 600; font-size: 0.95rem; letter-spacing: 1px; }
+.b-msg { color: var(--ink); font-size: 0.95rem; line-height: 1.8; margin-top: 6px; }
+.b-time { font-size: 0.75rem; color: var(--rose); text-align: right; margin-top: 8px; }
+.blessing-empty { color: var(--ink-soft); font-size: 0.9rem; }
+
+/* ===== 底部 ===== */
+.footer { text-align: center; padding: 90px 24px 70px; }
+.footer .end-xi {
+  font-family: var(--serif); font-size: 3rem; color: var(--accent);
+  background: linear-gradient(180deg, #C9A15C, #B8815A);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.footer .names { font-family: var(--serif); font-size: 1.15rem; color: var(--ink); letter-spacing: 6px; margin-top: 20px; }
+.footer .motto { font-size: 0.85rem; color: var(--ink-soft); margin-top: 10px; letter-spacing: 2px; }
+.footer .visit-count { font-size: 0.85rem; color: var(--accent); margin-top: 18px; letter-spacing: 1px; }
+
+/* ===== 渐显 ===== */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== 响应式 ===== */
+@media (max-width: 600px) {
+  .section { padding: 56px 16px; }
+  .card { padding: 32px 20px; }
+  .sec-title { font-size: 1.4rem; letter-spacing: 6px; }
+  .cd-box { min-width: 60px; padding: 14px 8px; }
+  .cd-num { font-size: 1.8rem; }
+  .vows-grid { grid-template-columns: 1fr; }
+  .detail-btns { flex-direction: column; }
+  .btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<button class="music-btn" id="music-btn" aria-label="背景音乐">🎵</button>
+<audio id="bgm" loop preload="auto" autoplay></audio>
+
+<div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+<!-- 1. 封面 -->
+<section class="section cover">
+  <div class="cover-photo"></div>
+  <div class="cover-mask"></div>
+  <div class="cover-inner">
+    <div class="cover-label">WEDDING INVITATION</div>
+    <div class="cover-names">杨亦富<span class="amp">❤</span>杨静静</div>
+    <div class="cover-date">2027 . 01 . 23</div>
+    <div class="cover-sub">始于相遇 · 忠于一生</div>
+  </div>
+  <div class="cover-scroll">⌄</div>
+</section>
+
+<!-- 2. 邀请语 -->
+<section class="section">
+  <div class="card reveal">
+    <div class="invite-headline">我 们 要 结 婚 啦</div>
+    <div class="ornament">❦</div>
+    <div class="invite-names">新郎 <em>杨亦富</em> · 新娘 <em>杨静静</em></div>
+    <div class="poem">
+      2024 年的秋天，我们相遇<br>
+      2027 年的冬天，我们成家<br>
+      从怦然心动，到决定相伴一生<br>
+      每一程，都朝着彼此靠近<br>
+      现在，要把这份爱，变成一辈子
+    </div>
+    <div class="invite-date">2027 年 1 月 23 日</div>
+    <div class="invite-date-note">农历腊月十六 · 星期六</div>
+    <div class="invite-venue">贵州省铜仁市松桃苗族自治县乌罗镇</div>
+  </div>
+</section>
+
+<!-- 3. 倒计时 -->
+<section class="section">
+  <div class="card reveal">
+    <div class="sec-title">婚 礼 倒 计 时</div>
+    <div class="ornament">❦</div>
+    <div class="sec-sub" id="cd-subtitle">每一天，都在靠近我们的家</div>
+    <div class="countdown-grid">
+      <div class="cd-box"><div class="cd-num" id="cd-days">00</div><div class="cd-label">天</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-hours">00</div><div class="cd-label">时</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-mins">00</div><div class="cd-label">分</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-secs">00</div><div class="cd-label">秒</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 照片 -->
+<section class="section">
+  <div class="sec-title reveal">我 们 的 故 事</div>
+  <div class="ornament reveal">❦</div>
+  <div class="sec-sub reveal">2026 年 12 月 · 镜头里的我们</div>
+  <div class="photo-list" id="photo-list"></div>
+  <p class="photo-hint reveal">📸 点击照片可放大</p>
+</section>
+
+<!-- 5. 时间线 -->
+<section class="section">
+  <div class="card reveal">
+    <div class="sec-title">爱 的 旅 程</div>
+    <div class="ornament">❦</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">2024.10.04</div><div class="tl-title">遇见 · 一眼万年</div><div class="tl-desc">茫茫人海里，我们遇见了彼此。</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">2024.11.25</div><div class="tl-title">相爱 · 心有所属</div><div class="tl-desc">牵起手，从此心里有了彼此。</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">2025</div><div class="tl-title">相伴 · 平淡最真</div><div class="tl-desc">一起走过的日子，都是最好的时光。</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">2026</div><div class="tl-title">筹备 · 我们的未来</div><div class="tl-desc">选车、拍婚纱照、规划路线——每件小事都在说：我们准备好了。</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">2027.01.23</div><div class="tl-title">成家 · 结为夫妻</div><div class="tl-desc">在亲友见证下，成为彼此生命里最重要的人。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 誓言 -->
+<section class="section">
+  <div class="card reveal">
+    <div class="sec-title">我 们 的 誓 言</div>
+    <div class="ornament">❦</div>
+    <div class="vows-grid">
+      <div class="vow-card">
+        <div class="vow-label">🤵 新郎</div>
+        <div class="vow-name">杨亦富</div>
+        <div class="vow-text">静静，遇见你之前，我从没想过，一个人可以这么重要。我不大会说漂亮话，但我记得关于你的每一个日子，会牵着你的手，把往后平凡的每一天，都过成我们喜欢的样子。余生很长，我想和你慢慢走。</div>
+      </div>
+      <div class="vow-card">
+        <div class="vow-label">👰 新娘</div>
+        <div class="vow-name">杨静静</div>
+        <div class="vow-text">亦富，谢谢你出现在我的生命里，把我规划进你的每一个未来。从今天起，你在哪，家就在哪。往后余生，风风雨雨，我们一起走，一起把日子过成诗。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. 婚礼信息 -->
+<section class="section">
+  <div class="card reveal">
+    <div class="sec-title">婚 礼 信 息</div>
+    <div class="ornament">❦</div>
+    <div class="detail-list">
+      <div class="d-row"><span class="d-icon">📅</span><span class="d-label">日期</span><span class="d-val">2027年1月23日（周六）· 腊月十六</span></div>
+      <div class="d-row"><span class="d-icon">⏰</span><span class="d-label">仪式</span><span class="d-val">上午 10:18</span></div>
+      <div class="d-row"><span class="d-icon">📍</span><span class="d-label">地点</span><span class="d-val" id="venue-text">贵州省铜仁市松桃苗族自治县乌罗镇杨立掌</span></div>
+      <div class="d-row"><span class="d-icon">🍽️</span><span class="d-label">婚宴</span><span class="d-val">中午 12:00</span></div>
+    </div>
+    <div class="detail-btns">
+      <button class="btn btn-solid" onclick="copyAddress()">📋 复制地址</button>
+      <button class="btn btn-ghost" onclick="openMapApp()">🗺️ 一键导航</button>
+    </div>
+  </div>
+</section>
+
+<!-- 8. 祝福墙 -->
+<section class="section">
+  <div class="card reveal">
+    <div class="sec-title">祝 福 墙</div>
+    <div class="ornament">❦</div>
+    <div class="sec-sub">留下一句祝福，让我们的婚礼多一份见证</div>
+    <div class="blessing-form">
+      <input type="text" id="b-name" placeholder="您的名字" maxlength="20">
+      <textarea id="b-msg" placeholder="想对我们说的话……" maxlength="200"></textarea>
+      <button class="btn-submit" onclick="submitBlessing()">💝 送 出 祝 福</button>
+    </div>
+    <div class="blessing-list" id="blessing-list"></div>
+  </div>
+</section>
+
+<!-- 底部 -->
+<div class="footer">
+  <div class="end-xi">囍</div>
+  <p class="names">杨亦富 ❤ 杨静静</p>
+  <p class="motto">2024.10.04 相遇 · 2024.11.25 相爱 · 2027.01.23 成家</p>
+  <p class="visit-count" id="visit-count">正在记录来访……</p>
+</div>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <button class="lb-prev" onclick="navLightbox(-1)">‹</button>
+  <button class="lb-next" onclick="navLightbox(1)">›</button>
+  <img src="" alt="" id="lb-img">
+  <p class="lb-caption" id="lb-caption"></p>
+  <span class="lb-counter" id="lb-counter"></span>
+</div>
+
+<script>
+/* ==================== 核心配置 ==================== */
+const WEDDING_DATE = new Date('2027-01-23T10:18:00');
+
+// ==================== 微信云开发配置（开通后填入「环境 ID」） ====================
+const ENV_ID = 'test-1-d6g0l7kz6a6b42bf2';   // 云开发环境 ID
+let cbApp = null, db = null, _ = null, lcReady = false;
+if (ENV_ID && ENV_ID !== 'YOUR_ENV_ID' && typeof cloudbase !== 'undefined') {
+  cbApp = cloudbase.init({ env: ENV_ID });
+  db = cbApp.database();
+  _ = db.command;
+  lcReady = true;
+}
+
+/* ==================== 照片数据（13 张） ==================== */
+const PHOTOS = [
+  { src: 'photos/PQ4A5101.jpg', caption: '遇见你，是我一生最好的运气' },
+  { src: 'photos/PQ4A5215.jpg', caption: '你一笑，我的世界就亮了' },
+  { src: 'photos/PQ4A5229.jpg', caption: '十指相扣，余生都是你' },
+  { src: 'photos/PQ4A5237.jpg', caption: '目光所及，都是温柔的你' },
+  { src: 'photos/PQ4A5238.jpg', caption: '白纱与西装，是最美的约定' },
+  { src: 'photos/PQ4A5244.jpg', caption: '你是镜头里，唯一的主角' },
+  { src: 'photos/PQ4A5251.jpg', caption: '安静的一刻，也是心动的一刻' },
+  { src: 'photos/PQ4A5290.jpg', caption: '从今往后，请多指教' },
+  { src: 'photos/PQ4A5292.jpg', caption: '把你写进余生的每一页' },
+  { src: 'photos/PQ4A5444.jpg', caption: '两颗心，从此是一个家' },
+  { src: 'photos/PQ4A5483.jpg', caption: '执子之手，与子偕老' },
+  { src: 'photos/PQ4A5545.jpg', caption: '慢慢靠近，慢慢到老' },
+  { src: 'photos/PQ4A5558.jpg', caption: '我们的故事，从「囍」开始' },
+];
+let currentPhotoIdx = 0;
+
+/* ==================== 渐显 ==================== */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+function observeReveals(root) {
+  (root || document).querySelectorAll('.reveal:not(.visible)').forEach(el => revealObserver.observe(el));
+}
+observeReveals();
+
+/* ==================== 渲染照片墙 ==================== */
+function renderPhotoList() {
+  const list = document.getElementById('photo-list');
+  list.innerHTML = PHOTOS.map((p, i) => `
+    <div class="photo-item reveal" onclick="openLightbox(${i})">
+      <img src="${p.src}" alt="${p.caption}" loading="lazy">
+      <div class="photo-cap">${p.caption}</div>
+    </div>
+  `).join('');
+  observeReveals(list);
+}
+renderPhotoList();
+
+/* ==================== 灯箱 ==================== */
+function openLightbox(i) {
+  currentPhotoIdx = i; updateLightbox();
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function navLightbox(dir) {
+  let n = currentPhotoIdx + dir;
+  if (n < 0 || n >= PHOTOS.length) return;
+  currentPhotoIdx = n; updateLightbox();
+}
+function updateLightbox() {
+  const p = PHOTOS[currentPhotoIdx];
+  document.getElementById('lb-img').src = p.src;
+  document.getElementById('lb-caption').textContent = p.caption;
+  document.getElementById('lb-counter').textContent = (currentPhotoIdx + 1) + ' / ' + PHOTOS.length;
+}
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') navLightbox(-1);
+  if (e.key === 'ArrowRight') navLightbox(1);
+});
+document.getElementById('lightbox').addEventListener('click', e => { if (e.target === e.currentTarget) closeLightbox(); });
+
+/* ==================== 背景音乐 ==================== */
+const bgm = document.getElementById('bgm');
+const musicBtn = document.getElementById('music-btn');
+bgm.src = 'music/bgm.mp3';
+bgm.loop = true;
+let musicPlaying = false;
+function updateMusicUI() {
+  musicBtn.textContent = musicPlaying ? '🎵' : '🔇';
+  musicBtn.classList.toggle('playing', musicPlaying);
+}
+function playMusic() {
+  bgm.play().then(() => { musicPlaying = true; updateMusicUI(); })
+          .catch(() => { musicPlaying = false; updateMusicUI(); });
+}
+musicBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  if (musicPlaying) { bgm.pause(); musicPlaying = false; }
+  else { playMusic(); }
+  updateMusicUI();
+});
+function autoplayOnce() {
+  if (!musicPlaying) playMusic();
+  ['click', 'touchstart', 'scroll'].forEach(ev => document.removeEventListener(ev, autoplayOnce));
+}
+['click', 'touchstart', 'scroll'].forEach(ev => document.addEventListener(ev, autoplayOnce, { passive: true }));
+updateMusicUI();
+// 默认尝试自动播放（部分浏览器/微信内可直接播，被拦截则由首次交互兜底）
+playMusic();
+
+/* ==================== 倒计时 ==================== */
+function updateCountdown() {
+  const diff = WEDDING_DATE - new Date();
+  const sub = document.getElementById('cd-subtitle');
+  if (diff <= 0) {
+    ['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id => document.getElementById(id).textContent = '00');
+    if (sub) sub.textContent = '就是今天 · 我们结婚啦 🎉';
+    return;
+  }
+  document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+  document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+  document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+  document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+/* ==================== 进度条 ==================== */
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100;
+  document.getElementById('progress-fill').style.width = (pct || 0) + '%';
+}, { passive: true });
+
+/* ==================== 地图导航 ==================== */
+function openMapApp() {
+  const lat = 28.05, lng = 108.95, keyword = '杨立掌';
+  const isWeChat = /micromessenger/i.test(navigator.userAgent);
+  const url = isWeChat
+    ? `https://apis.map.qq.com/uri/v1/marker?marker=coord:${lat},${lng};title:${encodeURIComponent(keyword)}&referer=yyfloveyjj`
+    : `https://uri.amap.com/navigation?to=${lng},${lat},${encodeURIComponent(keyword)}`;
+  window.open(url, '_blank');
+}
+
+/* ==================== 复制地址 ==================== */
+function copyAddress() {
+  const text = document.getElementById('venue-text').textContent;
+  const done = () => {
+    const btns = document.querySelectorAll('.btn-solid');
+    btns.forEach(b => { b.textContent = '已复制 ✓'; setTimeout(() => b.textContent = '📋 复制地址', 2000); });
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else { fallbackCopy(text, done); }
+}
+function fallbackCopy(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.cssText = 'position:fixed;left:-9999px;opacity:0;font-size:16px;';
+  document.body.appendChild(ta);
+  ta.select(); ta.setSelectionRange(0, 999999);
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+  done();
+}
+
+/* ==================== 来访记录 + 祝福墙（微信云开发） ==================== */
+const visitKey = 'wedding_visit_counted';
+
+async function ensureAuth() {
+  if (!cbApp) return false;
+  try {
+    const auth = cbApp.auth({ persistence: 'local' });
+    await auth.signInAnonymously();
+    return true;
+  } catch (e) { return false; }
+}
+
+async function addVisitRecord() {
+  await db.collection('counter').add({ createdAt: new Date() });
+}
+
+async function recordVisit() {
+  if (localStorage.getItem(visitKey)) { loadVisitCount(); return; }
+  localStorage.setItem(visitKey, '1');
+  if (!lcReady || !(await ensureAuth())) { document.getElementById('visit-count').textContent = ''; return; }
+  try {
+    await addVisitRecord();
+    loadVisitCount();
+  } catch (e) {
+    document.getElementById('visit-count').textContent = '';
+  }
+}
+
+async function loadVisitCount() {
+  if (!lcReady || !(await ensureAuth())) return;
+  try {
+    const res = await db.collection('counter').count();
+    const n = res.total || 0;
+    document.getElementById('visit-count').textContent = '已有 ' + n + ' 位来宾 · 共同见证我们的幸福';
+  } catch (e) {
+    document.getElementById('visit-count').textContent = '';
+  }
+}
+
+function fmtTime(d) {
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getMonth()+1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+function renderBlessing(name, msg, time) {
+  const list = document.getElementById('blessing-list');
+  const item = document.createElement('div');
+  item.className = 'blessing-item';
+  item.innerHTML = `
+    <div class="b-name">🧧 ${escapeHtml(name)}</div>
+    <div class="b-msg">${escapeHtml(msg)}</div>
+    <div class="b-time">${time}</div>`;
+  list.appendChild(item);
+}
+
+function escapeHtml(s) {
+  const d = document.createElement('div'); d.textContent = s; return d.innerHTML;
+}
+
+async function submitBlessing() {
+  const name = document.getElementById('b-name').value.trim();
+  const msg = document.getElementById('b-msg').value.trim();
+  if (!name || !msg) {
+    const el = !name ? document.getElementById('b-name') : document.getElementById('b-msg');
+    el.style.borderColor = '#B8815A';
+    setTimeout(() => el.style.borderColor = '', 1500);
+    return;
+  }
+  const time = fmtTime(new Date());
+
+  if (lcReady && (await ensureAuth())) {
+    try {
+      await db.collection('blessing').add({ name, message: msg, createdAt: new Date() });
+    } catch (e) {
+      alert('送出失败，请稍后再试');
+      return;
+    }
+  }
+  renderBlessing(name, msg, time);
+  document.getElementById('b-name').value = '';
+  document.getElementById('b-msg').value = '';
+}
+
+async function loadBlessings() {
+  const list = document.getElementById('blessing-list');
+  if (!lcReady || !(await ensureAuth())) {
+    list.innerHTML = '<div class="blessing-empty">祝福墙即将上线，敬请期待 💌</div>';
+    return;
+  }
+  try {
+    const res = await db.collection('blessing').orderBy('createdAt', 'desc').limit(50).get();
+    list.innerHTML = '';
+    if (!res.data || res.data.length === 0) {
+      list.innerHTML = '<div class="blessing-empty">还没有祝福，来做第一个送出祝福的人吧 💌</div>';
+      return;
+    }
+    res.data.forEach(b => {
+      const created = b.createdAt ? new Date(b.createdAt) : new Date();
+      renderBlessing(b.name, b.message, fmtTime(created));
+    });
+  } catch (e) {
+    list.innerHTML = '<div class="blessing-empty">祝福墙加载中……</div>';
+  }
+}
+
+recordVisit();
+loadBlessings();
+</script>
+</body>
+</html>
