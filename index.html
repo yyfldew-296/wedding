@@ -184,7 +184,7 @@ body::before {
 <body>
 
 <button class="music-btn" id="music-btn" aria-label="背景音乐">🎵</button>
-<audio id="bgm" loop preload="auto" autoplay></audio>
+<audio id="bgm" loop preload="auto" autoplay playsinline></audio>
 <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
 
 <!-- 1. 封面 -->
@@ -391,14 +391,21 @@ document.getElementById('lightbox').addEventListener('click', e => { if (e.targe
 
 const bgm = document.getElementById('bgm');
 const musicBtn = document.getElementById('music-btn');
-bgm.src = 'music/bgm.mp3'; bgm.loop = true;
+bgm.src = 'music/bgm.mp3'; bgm.loop = true; bgm.load();
 let musicPlaying = false;
 function updateMusicUI() { musicBtn.textContent = musicPlaying ? '🎵' : '🔇'; musicBtn.classList.toggle('playing', musicPlaying); }
-function playMusic() { bgm.play().then(() => { musicPlaying = true; updateMusicUI(); }).catch(() => { musicPlaying = false; updateMusicUI(); }); }
+function removeAutoplayListeners() { ['click', 'touchstart', 'touchend'].forEach(ev => document.removeEventListener(ev, autoplayOnce)); }
+function playMusic() {
+  bgm.play().then(() => { musicPlaying = true; updateMusicUI(); removeAutoplayListeners(); })
+          .catch(() => { musicPlaying = false; updateMusicUI(); });
+}
 musicBtn.addEventListener('click', e => { e.stopPropagation(); if (musicPlaying) { bgm.pause(); musicPlaying = false; } else { playMusic(); } updateMusicUI(); });
-function autoplayOnce() { if (!musicPlaying) playMusic(); ['click', 'touchstart', 'scroll'].forEach(ev => document.removeEventListener(ev, autoplayOnce)); }
-['click', 'touchstart', 'scroll'].forEach(ev => document.addEventListener(ev, autoplayOnce, { passive: true }));
-updateMusicUI(); playMusic();
+// 首次点击/触摸时尝试播放。iOS 只认 touch/click，滑动不算手势，所以不用 scroll；且只有播放成功才移除监听，失败可重试。
+function autoplayOnce() { if (!musicPlaying) playMusic(); }
+['click', 'touchstart', 'touchend'].forEach(ev => document.addEventListener(ev, autoplayOnce, { passive: true }));
+updateMusicUI();
+// 桌面/安卓尝试自动播放（iOS 会自动拦截，由上面首次手势兜底）
+playMusic();
 
 function updateCountdown() {
   const diff = WEDDING_DATE - new Date();
@@ -414,7 +421,7 @@ setInterval(updateCountdown, 1000); updateCountdown();
 window.addEventListener('scroll', () => { const h = document.documentElement; const pct = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100; document.getElementById('progress-fill').style.width = (pct || 0) + '%'; }, { passive: true });
 
 function openMapApp() {
-  const lat = 28.05, lng = 108.95, keyword = '杨立掌';
+  const lat = 28.086, lng = 108.802, keyword = '乌罗镇杨立掌';
   const isWeChat = /micromessenger/i.test(navigator.userAgent);
   const url = isWeChat ? `https://apis.map.qq.com/uri/v1/marker?marker=coord:${lat},${lng};title:${encodeURIComponent(keyword)}&referer=yyfloveyjj` : `https://uri.amap.com/navigation?to=${lng},${lat},${encodeURIComponent(keyword)}`;
   window.open(url, '_blank');

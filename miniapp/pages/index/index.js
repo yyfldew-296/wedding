@@ -85,6 +85,7 @@ Page({
     const audio = wx.createInnerAudioContext();
     audio.loop = true;
     audio.autoplay = false;
+    audio.obeyMuteSwitch = false;   // iOS 静音键时也出声
     this.data._audio = audio;
     // 背景音乐：云存储文件（动态取临时链接，避免硬编码会过期的 URL）
     const fileID = 'cloud://test-1-d6g0l7kz6a6b42bf2.7465-test-1-d6g0l7kz6a6b42bf2-1557035142/music/bgm.mp3';
@@ -193,8 +194,8 @@ Page({
   // ===== 地图导航（小程序原生地图） =====
   openMap() {
     wx.openLocation({
-      latitude: 28.05,
-      longitude: 108.95,
+      latitude: 28.086,
+      longitude: 108.802,
       name: '杨亦富 & 杨静静 婚礼',
       address: this.data.venue,
       scale: 15,
