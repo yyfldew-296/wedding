@@ -22,14 +22,13 @@
 
 <view class="main-wrap">
 
-  <!-- 1. 封面（照片背景） -->
+  <!-- 1. 封面（国风） -->
   <view class="scene cover-scene">
-    <image class="cover-photo" src="/images/cover.jpg" mode="aspectFill" />
-    <view class="cover-mask"></view>
     <view class="cover-inner">
-      <text class="cover-label">WEDDING INVITATION</text>
+      <view class="seal cover-seal"><text>囍</text></view>
+      <text class="cover-xi">囍</text>
       <view class="cover-names">杨亦富<text class="cover-amp">❤</text>杨静静</view>
-      <text class="cover-date">2027 . 01 . 23</text>
+      <view class="cover-date"><text>2027.01.23 · 腊月十六</text></view>
       <text class="cover-sub">初三同窗 · 十年重逢 · 余生有你</text>
     </view>
     <text class="cover-scroll">⌄</text>
@@ -122,11 +121,13 @@
           <text class="vow-label">🤵 新郎</text>
           <text class="vow-name">杨亦富</text>
           <text class="vow-text">{{groomVow}}</text>
+          <view class="seal vow-seal"><text>囍</text></view>
         </view>
         <view class="vow-card">
           <text class="vow-label">👰 新娘</text>
           <text class="vow-name">杨静静</text>
           <text class="vow-text">{{brideVow}}</text>
+          <view class="seal vow-seal"><text>囍</text></view>
         </view>
       </view>
     </view>

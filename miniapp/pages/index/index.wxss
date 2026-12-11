@@ -1,27 +1,27 @@
 /* ==========================================
-   婚礼请柬 · 奶油香槟 · 减法微交互版
+   婚礼请柬 · 国风新中式
    ========================================== */
 
-page { background: linear-gradient(180deg, #FBF7F0 0%, #F8ECE1 45%, #F4E4D4 100%); color: #3B2B24; }
+page { background: linear-gradient(180deg, #F5EFE6 0%, #F1E8D8 50%, #EFE4D0 100%); color: #3B2B24; }
 
 /* === 加载屏 === */
-.splash { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #FBF7F0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.splash-ring { width: 120rpx; height: 120rpx; border-radius: 50%; border: 4rpx solid #B8815A; animation: splashPulse 1.2s ease-in-out infinite; }
+.splash { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #F5EFE6; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.splash-ring { width: 120rpx; height: 120rpx; border-radius: 50%; border: 4rpx solid #B03A2E; animation: splashPulse 1.2s ease-in-out infinite; }
 @keyframes splashPulse { 0%,100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.3); opacity: 1; } }
-.splash-xi { font-size: 80rpx; color: #9C6B4A; margin-top: 30rpx; font-weight: bold; }
-.splash-names { font-size: 28rpx; color: #6E5A50; letter-spacing: 8rpx; margin-top: 16rpx; }
+.splash-xi { font-size: 80rpx; color: #B03A2E; margin-top: 30rpx; font-weight: bold; }
+.splash-names { font-size: 28rpx; color: #6B5A4A; letter-spacing: 8rpx; margin-top: 16rpx; }
 
 /* === 爱心Canvas === */
 .heart-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 
 /* === 音乐 === */
-.music-btn { position: fixed; top: 30rpx; right: 30rpx; z-index: 100; width: 80rpx; height: 80rpx; border-radius: 50%; background: rgba(255,255,255,0.82); display: flex; align-items: center; justify-content: center; box-shadow: 0 6rpx 24rpx rgba(120,80,50,0.14); font-size: 36rpx; }
+.music-btn { position: fixed; top: 30rpx; right: 30rpx; z-index: 100; width: 80rpx; height: 80rpx; border-radius: 50%; background: rgba(255,252,247,0.85); display: flex; align-items: center; justify-content: center; box-shadow: 0 6rpx 24rpx rgba(120,80,50,0.14); font-size: 36rpx; color: #B03A2E; }
 .music-spin { animation: musicRotate 3s linear infinite; }
 @keyframes musicRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
 /* === 进度条 === */
 .progress-bar { position: fixed; top: 0; left: 0; width: 100%; height: 4rpx; z-index: 101; background: transparent; }
-.progress-fill { height: 100%; background: linear-gradient(90deg, #D8A48C, #C9A15C); transition: width 0.3s ease; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #B03A2E, #C9A15C); transition: width 0.3s ease; }
 
 /* === 主容器 === */
 .main-wrap { position: relative; z-index: 2; padding-bottom: 60rpx; }
@@ -30,56 +30,51 @@ page { background: linear-gradient(180deg, #FBF7F0 0%, #F8ECE1 45%, #F4E4D4 100%
 .scene { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 80rpx 40rpx; box-sizing: border-box; }
 
 /* === 分隔线 === */
-.divider { text-align: center; padding: 20rpx 0; color: #B8815A; font-size: 24rpx; opacity: 0.4; }
+.divider { text-align: center; padding: 20rpx 0; color: #B03A2E; font-size: 24rpx; opacity: 0.4; }
+
+/* === 印章 === */
+.seal { display: flex; align-items: center; justify-content: center; background: #B03A2E; color: #fff; border-radius: 12rpx; box-shadow: inset 0 0 0 4rpx rgba(255,255,255,0.45); }
 
 /* === 卡片 === */
-.glass-card { background: rgba(255,255,255,0.74); border: 2rpx solid rgba(255,255,255,0.7); border-radius: 32rpx; padding: 64rpx 40rpx; width: 100%; max-width: 640rpx; box-shadow: 0 24rpx 60rpx rgba(140,90,55,0.10); }
+.glass-card { background: rgba(255,252,247,0.88); border: 2rpx solid rgba(176,58,46,0.12); border-radius: 24rpx; padding: 64rpx 40rpx; width: 100%; max-width: 640rpx; box-shadow: 0 24rpx 60rpx rgba(120,80,50,0.08); }
 
 /* === 标题 === */
-.sec-title { font-size: 40rpx; color: #9C6B4A; letter-spacing: 16rpx; margin-bottom: 20rpx; display: block; font-weight: bold; }
-.sec-subtitle { font-size: 26rpx; color: #6E5A50; letter-spacing: 6rpx; margin-bottom: 32rpx; display: block; }
+.sec-title { font-size: 40rpx; color: #B03A2E; letter-spacing: 16rpx; margin-bottom: 20rpx; display: block; font-weight: bold; }
+.sec-subtitle { font-size: 26rpx; color: #6B5A4A; letter-spacing: 6rpx; margin-bottom: 32rpx; display: block; }
 .ornament { color: #C9A15C; font-size: 26rpx; margin: 16rpx 0; display: flex; align-items: center; justify-content: center; }
 
-/* === 封面（照片背景） === */
-.cover-scene { position: relative; padding: 0; overflow: hidden; }
-.cover-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-.cover-mask { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(60,35,25,0.18) 0%, rgba(60,35,25,0.05) 40%, rgba(59,43,36,0.55) 100%); }
-.cover-inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 0 56rpx; }
-.cover-label { color: rgba(255,255,255,0.92); letter-spacing: 12rpx; font-size: 24rpx; }
-.cover-names { color: #fff; font-size: 72rpx; letter-spacing: 14rpx; margin-top: 40rpx; }
-.cover-amp { color: #F0E2C8; font-size: 40rpx; margin: 0 14rpx; }
-.cover-date { margin-top: 32rpx; color: #F0E2C8; letter-spacing: 8rpx; font-size: 32rpx; }
-.cover-sub { margin-top: 20rpx; color: rgba(255,255,255,0.85); letter-spacing: 5rpx; font-size: 26rpx; }
-.cover-scroll { position: absolute; bottom: 56rpx; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.9); font-size: 44rpx; z-index: 2; animation: hintPulse 2s ease-in-out infinite; }
+/* === 封面（国风） === */
+.cover-scene { position: relative; padding: 0; }
+.cover-inner { display: flex; flex-direction: column; align-items: center; padding: 0 56rpx; }
+.cover-seal { width: 108rpx; height: 108rpx; font-size: 64rpx; margin-bottom: 40rpx; }
+.cover-xi { font-size: 200rpx; color: #B03A2E; font-weight: bold; line-height: 1; }
+.cover-names { font-size: 52rpx; color: #3B2B24; letter-spacing: 14rpx; margin-top: 40rpx; }
+.cover-amp { color: #B03A2E; font-size: 34rpx; margin: 0 12rpx; }
+.cover-date { margin-top: 32rpx; background: #B03A2E; color: #E8D5B0; padding: 16rpx 48rpx; border-radius: 48rpx; letter-spacing: 6rpx; font-size: 30rpx; }
+.cover-sub { margin-top: 28rpx; color: #6B5A4A; letter-spacing: 5rpx; font-size: 26rpx; }
+.cover-scroll { position: absolute; bottom: 56rpx; left: 50%; transform: translateX(-50%); color: #B03A2E; font-size: 44rpx; animation: hintPulse 2s ease-in-out infinite; }
 @keyframes hintPulse { 0%,100% { opacity: 0.3; } 50% { opacity: 0.8; } }
 
-/* === 我们的故事（命运线） === */
+/* === 我们的故事（红绳） === */
 .story-list { position: relative; width: 100%; max-width: 640rpx; text-align: left; }
-.story-list::before { content: ''; position: absolute; left: 24rpx; top: 8rpx; bottom: 8rpx; width: 3rpx; background: linear-gradient(180deg, #C9A15C, #D8A48C 55%, #C9A15C); }
+.story-list::before { content: ''; position: absolute; left: 24rpx; top: 8rpx; bottom: 8rpx; width: 3rpx; background: linear-gradient(180deg, transparent, #B03A2E 8%, #B03A2E 92%, transparent); }
 .story-item { position: relative; padding-left: 76rpx; margin-bottom: 48rpx; }
-.story-dot { position: absolute; left: 13rpx; top: 8rpx; width: 22rpx; height: 22rpx; border-radius: 50%; background: #C9A15C; border: 4rpx solid #fff; box-shadow: 0 0 0 4rpx #F0E2C8; z-index: 2; display: flex; align-items: center; justify-content: center; }
-.story-dot.break { background: #FBF7F0; border: 4rpx solid #B8815A; box-shadow: none; }
-.story-dot.heart { background: #D46050; box-shadow: 0 0 0 4rpx #F6DAD4; width: 28rpx; height: 28rpx; left: 10rpx; top: 5rpx; }
+.story-dot { position: absolute; left: 13rpx; top: 8rpx; width: 22rpx; height: 22rpx; border-radius: 50%; background: #B03A2E; border: 4rpx solid #fff; box-shadow: 0 0 0 4rpx #E8D5B0; z-index: 2; display: flex; align-items: center; justify-content: center; }
+.story-dot.break { background: #F5EFE6; border: 4rpx solid #B03A2E; box-shadow: none; }
+.story-dot.heart { background: #B03A2E; box-shadow: 0 0 0 4rpx rgba(176,58,46,0.2); width: 28rpx; height: 28rpx; left: 10rpx; top: 5rpx; }
 .story-dot.heart::after { content: '❤'; font-size: 16rpx; color: #fff; }
-.story-card { background: rgba(255,255,255,0.7); border: 2rpx solid rgba(255,255,255,0.8); border-radius: 20rpx; padding: 20rpx; }
+.story-dot.seal { width: 52rpx; height: 52rpx; left: -2rpx; top: 0; border-radius: 10rpx; background: #B03A2E; border: none; box-shadow: inset 0 0 0 4rpx rgba(255,255,255,0.4); }
+.story-dot.seal::after { content: '大吉'; font-size: 20rpx; color: #fff; }
+.story-card { background: rgba(255,252,247,0.88); border: 2rpx solid rgba(176,58,46,0.16); border-radius: 20rpx; padding: 20rpx; }
 .story-img { width: 100%; height: 420rpx; border-radius: 16rpx; box-shadow: 0 16rpx 44rpx rgba(120,80,50,0.14); }
-.story-title { font-size: 32rpx; color: #9C6B4A; letter-spacing: 4rpx; margin-top: 20rpx; display: block; }
-.story-text { font-size: 28rpx; color: #6E5A50; line-height: 1.9; margin-top: 8rpx; letter-spacing: 2rpx; }
-
-/* === 邀请语 === */
-.invite-text { line-height: 2.6; letter-spacing: 3rpx; display: flex; flex-direction: column; align-items: center; font-size: 30rpx; }
-.invite-headline { font-size: 38rpx; color: #9C6B4A; letter-spacing: 10rpx; font-weight: bold; margin-bottom: 20rpx; }
-.em { color: #B8815A; font-weight: bold; }
-.date-big { font-size: 36rpx; color: #9C6B4A; font-weight: bold; letter-spacing: 6rpx; margin-top: 20rpx; }
-.date-note { font-size: 25rpx; color: #6E5A50; margin-bottom: 12rpx; }
-.sub-note { font-size: 27rpx; margin-top: 24rpx; }
-.poem { color: #6E5A50; margin: 26rpx 0; line-height: 2.4; display: flex; flex-direction: column; }
+.story-title { font-size: 32rpx; color: #B03A2E; letter-spacing: 4rpx; margin-top: 20rpx; display: block; }
+.story-text { font-size: 28rpx; color: #6B5A4A; line-height: 1.9; margin-top: 8rpx; letter-spacing: 2rpx; }
 
 /* === 倒计时 === */
 .countdown-grid { display: flex; justify-content: center; flex-wrap: wrap; margin-top: 12rpx; }
-.cd-box { margin: 12rpx; background: linear-gradient(180deg, #fffdf9, #fdf3e7); border: 2rpx solid #EBD9C6; border-radius: 24rpx; padding: 32rpx 36rpx; min-width: 140rpx; box-shadow: 0 14rpx 34rpx rgba(140,90,55,0.10); }
-.cd-num { font-size: 60rpx; font-weight: bold; color: #9C6B4A; display: block; }
-.cd-label { font-size: 26rpx; color: #C9A15C; letter-spacing: 6rpx; margin-top: 10rpx; }
+.cd-box { margin: 12rpx; background: #B03A2E; border: 2rpx solid #C9A15C; border-radius: 20rpx; padding: 32rpx 36rpx; min-width: 140rpx; box-shadow: 0 14rpx 34rpx rgba(176,58,46,0.22); }
+.cd-num { font-size: 60rpx; font-weight: bold; color: #E8D5B0; display: block; }
+.cd-label { font-size: 26rpx; color: #E8D5B0; letter-spacing: 6rpx; margin-top: 10rpx; opacity: 0.85; }
 
 /* === 照片 · 长图全宽 === */
 .photo-list { width: 100%; max-width: 640rpx; }
@@ -88,53 +83,54 @@ page { background: linear-gradient(180deg, #FBF7F0 0%, #F8ECE1 45%, #F4E4D4 100%
 .photo-full-cap { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(40,25,18,0.55)); padding: 46rpx 24rpx 20rpx; }
 .photo-full-cap-text { color: #fff; font-size: 27rpx; letter-spacing: 4rpx; }
 
-/* === 时间线（左线） === */
+/* === 时间线（红线） === */
 .timeline { position: relative; padding: 16rpx 0; text-align: left; }
-.timeline::before { content: ''; position: absolute; left: 24rpx; top: 12rpx; bottom: 12rpx; width: 2rpx; background: linear-gradient(180deg, transparent, #D8A48C 20%, #D8A48C 80%, transparent); }
+.timeline::before { content: ''; position: absolute; left: 24rpx; top: 12rpx; bottom: 12rpx; width: 3rpx; background: linear-gradient(180deg, transparent, #B03A2E 20%, #B03A2E 80%, transparent); }
 .tl-item { position: relative; padding: 0 0 40rpx 68rpx; }
-.tl-dot { position: absolute; left: 14rpx; top: 6rpx; width: 20rpx; height: 20rpx; background: #C9A15C; border-radius: 50%; border: 4rpx solid #fff; box-shadow: 0 0 0 4rpx #F0E2C8; z-index: 2; display: flex; align-items: center; justify-content: center; }
-.tl-dot.heart-dot { background: #D46050; box-shadow: 0 0 0 4rpx #F6DAD4; }
+.tl-dot { position: absolute; left: 14rpx; top: 6rpx; width: 20rpx; height: 20rpx; background: #B03A2E; border-radius: 50%; border: 4rpx solid #fff; box-shadow: 0 0 0 4rpx #E8D5B0; z-index: 2; display: flex; align-items: center; justify-content: center; }
+.tl-dot.heart-dot { background: #B03A2E; }
 .tl-dot-heart { font-size: 16rpx; color: #fff; }
-.tl-card { background: rgba(255,255,255,0.7); border: 2rpx solid rgba(255,255,255,0.8); border-radius: 20rpx; padding: 26rpx 28rpx; }
-.tl-date { font-size: 23rpx; color: #B8815A; letter-spacing: 3rpx; }
+.tl-card { background: rgba(255,252,247,0.88); border: 2rpx solid rgba(176,58,46,0.16); border-radius: 20rpx; padding: 26rpx 28rpx; }
+.tl-date { font-size: 23rpx; color: #B03A2E; letter-spacing: 3rpx; }
 .tl-title { font-size: 31rpx; color: #3B2B24; margin: 8rpx 0; display: block; }
-.tl-desc { font-size: 27rpx; color: #6E5A50; line-height: 1.8; }
+.tl-desc { font-size: 27rpx; color: #6B5A4A; line-height: 1.8; }
 
 /* === 誓言 === */
 .vows-grid { display: flex; flex-wrap: wrap; }
-.vow-card { flex: 1; min-width: 240rpx; background: rgba(255,255,255,0.7); border: 2rpx solid rgba(255,255,255,0.8); border-radius: 24rpx; padding: 36rpx 26rpx; text-align: center; margin: 10rpx; }
-.vow-label { font-size: 26rpx; color: #B8815A; letter-spacing: 10rpx; }
-.vow-name { font-size: 36rpx; color: #9C6B4A; letter-spacing: 10rpx; margin: 16rpx 0; display: block; }
+.vow-card { flex: 1; min-width: 240rpx; background: rgba(255,252,247,0.88); border: 2rpx solid rgba(176,58,46,0.16); border-radius: 24rpx; padding: 36rpx 26rpx; text-align: center; margin: 10rpx; }
+.vow-label { font-size: 26rpx; color: #B03A2E; letter-spacing: 10rpx; }
+.vow-name { font-size: 36rpx; color: #3B2B24; letter-spacing: 10rpx; margin: 16rpx 0; display: block; }
 .vow-text { font-size: 27rpx; color: #3B2B24; line-height: 2.0; }
+.vow-seal { width: 72rpx; height: 72rpx; font-size: 40rpx; margin: 24rpx auto 0; }
 
 /* === 详情 === */
 .detail-list { display: flex; flex-direction: column; margin-bottom: 32rpx; }
 .d-row { display: flex; align-items: center; padding: 12rpx 0; }
 .d-icon { font-size: 40rpx; margin-right: 18rpx; }
-.d-label { font-size: 28rpx; color: #B8815A; font-weight: bold; letter-spacing: 4rpx; width: 84rpx; text-align: left; }
+.d-label { font-size: 28rpx; color: #B03A2E; font-weight: bold; letter-spacing: 4rpx; width: 84rpx; text-align: left; }
 .d-val { font-size: 28rpx; color: #3B2B24; flex: 1; text-align: left; }
 .detail-btns { display: flex; justify-content: center; margin-top: 12rpx; }
 .btn-copy, .btn-map { padding: 18rpx 40rpx; border-radius: 48rpx; font-size: 28rpx; letter-spacing: 5rpx; margin: 0 12rpx; }
-.btn-copy { background: #B8815A; color: #fff; }
-.btn-map { background: rgba(255,255,255,0.7); color: #9C6B4A; border: 2rpx solid #B8815A; }
+.btn-copy { background: #B03A2E; color: #fff; }
+.btn-map { background: rgba(255,252,247,0.88); color: #B03A2E; border: 2rpx solid #B03A2E; }
 button.btn-copy::after, button.btn-map::after { border: none; }
 
 /* === 祝福墙 === */
 .blessing-form { display: flex; flex-direction: column; }
-.blessing-form input, .blessing-form textarea { width: 100%; padding: 24rpx; margin-bottom: 18rpx; border: 2rpx solid #EBD9C6; border-radius: 20rpx; font-size: 28rpx; background: rgba(255,255,255,0.7); color: #3B2B24; }
+.blessing-form input, .blessing-form textarea { width: 100%; padding: 24rpx; margin-bottom: 18rpx; border: 2rpx solid rgba(176,58,46,0.2); border-radius: 20rpx; font-size: 28rpx; background: rgba(255,252,247,0.88); color: #3B2B24; }
 .blessing-form textarea { height: 140rpx; }
-.btn-submit { padding: 24rpx 56rpx; background: #B8815A; color: #fff; border: 2rpx solid #C9A15C; border-radius: 60rpx; font-size: 30rpx; letter-spacing: 8rpx; }
+.btn-submit { padding: 24rpx 56rpx; background: #B03A2E; color: #fff; border: 2rpx solid #C9A15C; border-radius: 60rpx; font-size: 30rpx; letter-spacing: 8rpx; }
 button.btn-submit::after { border: none; }
 .blessing-list { margin-top: 36rpx; }
-.blessing-item { background: rgba(255,255,255,0.7); border: 2rpx solid rgba(255,255,255,0.8); border-radius: 20rpx; padding: 24rpx 28rpx; margin: 16rpx 0; text-align: left; }
-.b-name { font-size: 28rpx; color: #9C6B4A; font-weight: bold; letter-spacing: 3rpx; }
+.blessing-item { background: rgba(255,252,247,0.88); border: 2rpx solid rgba(176,58,46,0.16); border-radius: 20rpx; padding: 24rpx 28rpx; margin: 16rpx 0; text-align: left; }
+.b-name { font-size: 28rpx; color: #B03A2E; font-weight: bold; letter-spacing: 3rpx; }
 .b-msg { font-size: 28rpx; color: #3B2B24; line-height: 1.8; display: block; margin-top: 8rpx; }
-.b-time { font-size: 22rpx; color: #B8815A; text-align: right; margin-top: 10rpx; display: block; }
+.b-time { font-size: 22rpx; color: #6B5A4A; text-align: right; margin-top: 10rpx; display: block; }
 
 /* === 底部 === */
 .footer { text-align: center; padding: 110rpx 30rpx 60rpx; }
-.end-xi { font-size: 100rpx; color: #B8815A; }
+.end-xi { font-size: 100rpx; color: #B03A2E; }
 .names-sm { font-size: 34rpx; color: #3B2B24; letter-spacing: 12rpx; display: block; margin-top: 32rpx; }
-.motto { font-size: 25rpx; color: #6E5A50; display: block; margin-top: 16rpx; }
+.motto { font-size: 25rpx; color: #6B5A4A; display: block; margin-top: 16rpx; }
 .motto-sm { margin-top: 8rpx; opacity: 0.5; }
-.visit-count { font-size: 26rpx; color: #B8815A; display: block; margin-top: 24rpx; letter-spacing: 2rpx; }
+.visit-count { font-size: 26rpx; color: #B03A2E; display: block; margin-top: 24rpx; letter-spacing: 2rpx; }

@@ -13,7 +13,7 @@ Page({
       { img: '/images/story-school.jpg', title: '初三 · 那年', text: '初三那年，我们在一间教室，一句话也没说过。', dot: '' },
       { img: '/images/story-letter.jpg', title: '十年 · 无联系', text: '两条平行线，各自走了十年，没有任何联系。', dot: 'break' },
       { img: '/images/story-xiamen.jpg', title: '厦门 · 命运转弯', text: '2024.10.04 18:12，她推门进来的那一秒，命运转了弯。我把回程的高铁改签了。', dot: 'heart' },
-      { img: '/images/story-lot.jpg', title: '庙里 · 大吉', text: '庙里求签，我求得一支「大吉」——「我想跟她有一段姻缘。」', dot: '' },
+      { img: '/images/story-lot.jpg', title: '庙里 · 大吉', text: '庙里求签，我求得一支「大吉」——「我想跟她有一段姻缘。」', dot: 'seal' },
       { img: '/images/story-gift.jpg', title: '温柔 · 心动', text: '递过去的那杯椰子水，让她第一次觉得：这个人，可以依赖。', dot: '' },
       { img: '/images/story-anniversary.jpg', title: '相爱 · 100天', text: '2024.11.25，我们在一起。此后每一天，都是纪念日。', dot: '' },
     ],
