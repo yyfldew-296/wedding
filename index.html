@@ -421,7 +421,7 @@ setInterval(updateCountdown, 1000); updateCountdown();
 window.addEventListener('scroll', () => { const h = document.documentElement; const pct = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100; document.getElementById('progress-fill').style.width = (pct || 0) + '%'; }, { passive: true });
 
 function openMapApp() {
-  const lat = 28.086, lng = 108.802, keyword = '乌罗镇杨立掌';
+  const lat = 28.077, lng = 108.786, keyword = '乌罗镇杨立掌';
   const isWeChat = /micromessenger/i.test(navigator.userAgent);
   const url = isWeChat ? `https://apis.map.qq.com/uri/v1/marker?marker=coord:${lat},${lng};title:${encodeURIComponent(keyword)}&referer=yyfloveyjj` : `https://uri.amap.com/navigation?to=${lng},${lat},${encodeURIComponent(keyword)}`;
   window.open(url, '_blank');
