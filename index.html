@@ -184,7 +184,7 @@ body::before {
 <body>
 
 <button class="music-btn" id="music-btn" aria-label="背景音乐">🎵</button>
-<audio id="bgm" loop preload="auto" autoplay playsinline></audio>
+<audio id="bgm" loop preload="auto" autoplay playsinline webkit-playsinline x5-playsinline></audio>
 <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
 
 <!-- 1. 封面 -->
@@ -404,7 +404,12 @@ musicBtn.addEventListener('click', e => { e.stopPropagation(); if (musicPlaying)
 function autoplayOnce() { if (!musicPlaying) playMusic(); }
 ['click', 'touchstart', 'touchend'].forEach(ev => document.addEventListener(ev, autoplayOnce, { passive: true }));
 updateMusicUI();
-// 桌面/安卓尝试自动播放（iOS 会自动拦截，由上面首次手势兜底）
+// 微信内置浏览器：WeixinJSBridge 就绪即自动播放（微信允许背景音乐自动播放）
+document.addEventListener('WeixinJSBridgeReady', () => { if (!musicPlaying) playMusic(); }, false);
+if (typeof WeixinJSBridge !== 'undefined') {
+  WeixinJSBridge.invoke('getNetworkType', {}, () => { if (!musicPlaying) playMusic(); });
+}
+// 桌面/安卓尝试自动播放（iOS Safari 会拦截，微信内由 WeixinJSBridge 兜底）
 playMusic();
 
 function updateCountdown() {

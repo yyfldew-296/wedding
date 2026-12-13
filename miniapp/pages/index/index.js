@@ -84,7 +84,7 @@ Page({
   initMusic() {
     const audio = wx.createInnerAudioContext();
     audio.loop = true;
-    audio.autoplay = false;
+    audio.autoplay = true;           // 设置 src 后自动播放
     audio.obeyMuteSwitch = false;   // iOS 静音键时也出声
     this.data._audio = audio;
     // 背景音乐：云存储文件（动态取临时链接，避免硬编码会过期的 URL）
