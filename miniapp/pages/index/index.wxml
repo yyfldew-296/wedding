@@ -37,7 +37,24 @@
   <!-- 分隔线 -->
   <view class="divider"><text>❦</text></view>
 
-  <!-- 2. 我们的故事 -->
+  <!-- 2. 照片 · 长图全宽 -->
+  <view class="scene">
+    <text class="sec-title">我 们 的 婚 纱 照</text>
+    <view class="ornament">❦</view>
+    <text class="sec-subtitle">2026年12月 · 镜头里的我们</text>
+    <view class="photo-list">
+      <view class="photo-full" wx:for="{{photos}}" wx:key="index" bindtap="previewPhoto" data-idx="{{index}}">
+        <image src="{{item.jpg}}" mode="widthFix" class="photo-full-img" lazy-load />
+        <view class="photo-full-cap">
+          <text class="photo-full-cap-text">{{item.caption}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="divider"><text>❦</text></view>
+
+  <!-- 3. 我们的故事 -->
   <view class="scene">
     <text class="sec-title">我 们 的 故 事</text>
     <view class="ornament">❦</view>
@@ -55,7 +72,7 @@
 
   <view class="divider"><text>❦</text></view>
 
-  <!-- 3. 倒计时 -->
+  <!-- 4. 倒计时 -->
   <view class="scene">
     <view class="glass-card">
       <text class="sec-title">婚 礼 倒 计 时</text>
@@ -66,23 +83,6 @@
         <view class="cd-box"><text class="cd-num">{{cd.hours}}</text><text class="cd-label">时</text></view>
         <view class="cd-box"><text class="cd-num">{{cd.mins}}</text><text class="cd-label">分</text></view>
         <view class="cd-box"><text class="cd-num">{{cd.secs}}</text><text class="cd-label">秒</text></view>
-      </view>
-    </view>
-  </view>
-
-  <view class="divider"><text>❦</text></view>
-
-  <!-- 4. 照片 · 长图全宽 -->
-  <view class="scene">
-    <text class="sec-title">我 们 的 婚 纱 照</text>
-    <view class="ornament">❦</view>
-    <text class="sec-subtitle">2026年12月 · 镜头里的我们</text>
-    <view class="photo-list">
-      <view class="photo-full" wx:for="{{photos}}" wx:key="index" bindtap="previewPhoto" data-idx="{{index}}">
-        <image src="{{item.jpg}}" mode="widthFix" class="photo-full-img" lazy-load />
-        <view class="photo-full-cap">
-          <text class="photo-full-cap-text">{{item.caption}}</text>
-        </view>
       </view>
     </view>
   </view>

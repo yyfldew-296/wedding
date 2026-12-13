@@ -199,14 +199,22 @@ body::before {
   <div class="cover-scroll">⌄</div>
 </section>
 
-<!-- 2. 我们的故事 -->
+<!-- 2. 婚纱照 -->
+<section class="section">
+  <div class="sec-title reveal">我 们 的 婚 纱 照</div>
+  <div class="ornament reveal">❦</div>
+  <div class="photo-list" id="photo-list"></div>
+  <p class="photo-hint reveal">📸 点击照片可放大</p>
+</section>
+
+<!-- 3. 我们的故事 -->
 <section class="section">
   <div class="sec-title reveal">我 们 的 故 事</div>
   <div class="ornament reveal">❦</div>
   <div class="story-list" id="story-list"></div>
 </section>
 
-<!-- 3. 倒计时 -->
+<!-- 4. 倒计时 -->
 <section class="section">
   <div class="card reveal">
     <div class="sec-title">婚 礼 倒 计 时</div>
@@ -219,14 +227,6 @@ body::before {
       <div class="cd-box"><div class="cd-num" id="cd-secs">00</div><div class="cd-label">秒</div></div>
     </div>
   </div>
-</section>
-
-<!-- 4. 婚纱照 -->
-<section class="section">
-  <div class="sec-title reveal">我 们 的 婚 纱 照</div>
-  <div class="ornament reveal">❦</div>
-  <div class="photo-list" id="photo-list"></div>
-  <p class="photo-hint reveal">📸 点击照片可放大</p>
 </section>
 
 <!-- 5. 时间线 -->
@@ -421,7 +421,7 @@ setInterval(updateCountdown, 1000); updateCountdown();
 window.addEventListener('scroll', () => { const h = document.documentElement; const pct = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100; document.getElementById('progress-fill').style.width = (pct || 0) + '%'; }, { passive: true });
 
 function openMapApp() {
-  const lat = 28.077, lng = 108.786, keyword = '乌罗镇杨立掌';
+  const lat = 28.1585224, lng = 109.1981804, keyword = '杨立掌';
   const isWeChat = /micromessenger/i.test(navigator.userAgent);
   const url = isWeChat ? `https://apis.map.qq.com/uri/v1/marker?marker=coord:${lat},${lng};title:${encodeURIComponent(keyword)}&referer=yyfloveyjj` : `https://uri.amap.com/navigation?to=${lng},${lat},${encodeURIComponent(keyword)}`;
   window.open(url, '_blank');
