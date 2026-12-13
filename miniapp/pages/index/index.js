@@ -194,7 +194,7 @@ Page({
   // ===== 地图导航（小程序原生地图） =====
   openMap() {
     wx.openLocation({
-      latitude: 28.0805,
+      latitude: 28.076,
       longitude: 108.7746,
       name: '杨亦富 & 杨静静 婚礼',
       address: this.data.venue,
