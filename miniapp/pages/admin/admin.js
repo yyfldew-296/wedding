@@ -19,6 +19,7 @@ Page({
         const persons = (data.persons || []).map(p => ({
           openid: p.openid,
           name: p.name,
+          avatar: p.avatar || '',
           count: p.count,
           lastVisitText: p.lastVisit ? this.fmtTime(new Date(p.lastVisit)) : '-'
         }));

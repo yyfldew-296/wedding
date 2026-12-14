@@ -65,6 +65,10 @@
           <image class="story-img" src="{{item.img}}" mode="aspectFill" lazy-load />
           <text class="story-title">{{item.title}}</text>
           <text class="story-text">{{item.text}}</text>
+          <block wx:if="{{item.lot}}">
+            <button class="lot-btn {{lotShaking ? 'shaking' : ''}}" bindtap="drawLot">{{lotDone ? '🀄 大吉' : '🀄 求一支签'}}</button>
+            <view class="lot-result {{lotDone ? 'show' : ''}}">大吉 · 心想事成</view>
+          </block>
         </view>
       </view>
     </view>
@@ -162,13 +166,21 @@
       <view class="ornament">❦</view>
       <text class="sec-subtitle">留下一句祝福，让我们的婚礼多一份见证</text>
       <view class="blessing-form">
+        <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+          <image wx:if="{{avatarUrl}}" src="{{avatarUrl}}" class="avatar-preview" mode="aspectFill" />
+          <text wx:else>👤 选个头像（可选）</text>
+        </button>
         <input placeholder="您的名字" value="{{blessName}}" bindinput="onNameInput" maxlength="20" />
         <textarea placeholder="想对我们说的话……" value="{{blessMsg}}" bindinput="onMsgInput" maxlength="200" />
         <button class="btn-submit" bindtap="submitBlessing">💝 送 出 祝 福</button>
       </view>
       <view class="blessing-list">
         <view class="blessing-item" wx:for="{{blessings}}" wx:key="index">
-          <text class="b-name">🧧 {{item.name}}</text>
+          <view class="b-head">
+            <image wx:if="{{item.avatar}}" src="{{item.avatar}}" class="b-avatar" mode="aspectFill" />
+            <view wx:else class="b-avatar b-avatar-default">🧧</view>
+            <text class="b-name">{{item.name}}</text>
+          </view>
           <text class="b-msg">{{item.msg}}</text>
           <text class="b-time">{{item.time}}</text>
         </view>

@@ -89,6 +89,12 @@ body::before {
 .story-img { width: 100%; border-radius: 8px; display: block; aspect-ratio: 4/3; object-fit: cover; }
 .story-title { font-family: var(--serif); font-size: 1.15rem; color: var(--red); letter-spacing: 3px; margin-top: 14px; display: block; }
 .story-text { font-size: 0.92rem; color: var(--ink-soft); line-height: 1.9; margin-top: 6px; letter-spacing: 1px; }
+.lot-btn { margin-top: 16px; padding: 12px 32px; background: var(--red); color: #fff; border: 1px solid var(--gold); border-radius: 50px; font-family: var(--serif); font-size: 0.95rem; letter-spacing: 3px; cursor: pointer; box-shadow: 0 8px 22px rgba(176,58,46,0.28); }
+.lot-btn.shaking { animation: lotShake 0.4s ease-in-out 3; }
+@keyframes lotShake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px) rotate(-2deg); } 75% { transform: translateX(6px) rotate(2deg); } }
+.lot-result { display: none; margin-top: 14px; padding: 18px; background: var(--red); color: var(--gold-light); border-radius: 10px; font-family: var(--serif); font-size: 1.2rem; letter-spacing: 4px; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35); }
+.lot-result.show { display: block; animation: lotReveal 0.6s ease; }
+@keyframes lotReveal { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
 
 /* ===== 倒计时 ===== */
 .countdown-grid { display: flex; justify-content: center; gap: 12px; margin-top: 26px; }
@@ -327,7 +333,7 @@ const STORY = [
   { img: 'photos/story-school.jpg', title: '初三 · 那年', text: '初三那年，我们在一间教室，一句话也没说过。', dot: '' },
   { img: 'photos/story-letter.jpg', title: '十年 · 无联系', text: '两条平行线，各自走了十年，没有任何联系。', dot: 'break' },
   { img: 'photos/story-xiamen.jpg', title: '厦门 · 命运转弯', text: '2024.10.04 18:12，她推门进来的那一秒，命运转了弯。我把回程的高铁改签了。', dot: 'heart' },
-  { img: 'photos/story-lot.jpg', title: '庙里 · 大吉', text: '庙里求签，我求得一支「大吉」——「我想跟她有一段姻缘。」', dot: 'seal' },
+  { img: 'photos/story-lot.jpg', title: '庙里 · 大吉', text: '庙里求签，我求得一支「大吉」——「我想跟她有一段姻缘。」', dot: 'seal', lot: true },
   { img: 'photos/story-gift.jpg', title: '温柔 · 心动', text: '递过去的那杯椰子水，让她第一次觉得：这个人，可以依赖。', dot: '' },
   { img: 'photos/story-anniversary.jpg', title: '相爱 · 100天', text: '2024.11.25，我们在一起。此后每一天，都是纪念日。', dot: '' },
 ];
@@ -363,12 +369,26 @@ function renderStory() {
         <img class="story-img" src="${s.img}" alt="${s.title}" loading="lazy">
         <div class="story-title">${s.title}</div>
         <div class="story-text">${s.text}</div>
+        ${s.lot ? '<button class="lot-btn" onclick="drawLot(this)">🀄 求一支签</button><div class="lot-result">大吉 · 心想事成</div>' : ''}
       </div>
     </div>
   `).join('');
   observeReveals(list);
 }
 renderStory();
+
+function drawLot(btn) {
+  if (btn.dataset.done) return;
+  btn.dataset.done = '1';
+  btn.classList.add('shaking');
+  btn.textContent = '摇签中…';
+  setTimeout(() => {
+    btn.classList.remove('shaking');
+    const result = btn.nextElementSibling;
+    if (result) { result.classList.add('show'); }
+    btn.textContent = '🀄 大吉';
+  }, 1200);
+}
 
 function renderPhotoList() {
   const list = document.getElementById('photo-list');

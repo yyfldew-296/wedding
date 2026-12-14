@@ -28,7 +28,11 @@
     <view class="person-list">
       <view class="person-item" wx:for="{{stats.persons}}" wx:key="openid">
         <view class="person-left">
-          <text class="person-name">{{item.name}}</text>
+          <view class="p-head">
+            <image wx:if="{{item.avatar}}" src="{{item.avatar}}" class="p-avatar" mode="aspectFill" />
+            <view wx:else class="p-avatar p-avatar-default">👤</view>
+            <text class="person-name">{{item.name}}</text>
+          </view>
           <text class="person-oid">{{item.openid}}</text>
         </view>
         <view class="person-right">

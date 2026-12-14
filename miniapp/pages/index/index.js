@@ -8,12 +8,15 @@ Page({
     cd: { days: '00', hours: '00', mins: '00', secs: '00' },
     cdSubtitle: '每一天，都在靠近我们的家',
     visitText: '',
+    lotDone: false,
+    lotShaking: false,
+    avatarUrl: '',
     venue: '贵州省铜仁市松桃苗族自治县乌罗镇杨立掌',
     story: [
       { img: '/images/story-school.jpg', title: '初三 · 那年', text: '初三那年，我们在一间教室，一句话也没说过。', dot: '' },
       { img: '/images/story-letter.jpg', title: '十年 · 无联系', text: '两条平行线，各自走了十年，没有任何联系。', dot: 'break' },
       { img: '/images/story-xiamen.jpg', title: '厦门 · 命运转弯', text: '2024.10.04 18:12，她推门进来的那一秒，命运转了弯。我把回程的高铁改签了。', dot: 'heart' },
-      { img: '/images/story-lot.jpg', title: '庙里 · 大吉', text: '庙里求签，我求得一支「大吉」——「我想跟她有一段姻缘。」', dot: 'seal' },
+      { img: '/images/story-lot.jpg', title: '庙里 · 大吉', text: '庙里求签，我求得一支「大吉」——「我想跟她有一段姻缘。」', dot: 'seal', lot: true },
       { img: '/images/story-gift.jpg', title: '温柔 · 心动', text: '递过去的那杯椰子水，让她第一次觉得：这个人，可以依赖。', dot: '' },
       { img: '/images/story-anniversary.jpg', title: '相爱 · 100天', text: '2024.11.25，我们在一起。此后每一天，都是纪念日。', dot: '' },
     ],
@@ -237,7 +240,7 @@ Page({
   },
 
   async submitBlessing() {
-    const { blessName, blessMsg } = this.data;
+    const { blessName, blessMsg, avatarUrl } = this.data;
     if (!blessName.trim() || !blessMsg.trim()) {
       wx.showToast({ title: '请填写名字和祝福', icon: 'none' });
       return;
@@ -245,10 +248,19 @@ Page({
     const time = this.fmtTime(new Date());
     try {
       const db = wx.cloud.database();
-      await db.collection('blessing').add({ data: { name: blessName, message: blessMsg, createdAt: db.serverDate() } });
+      let avatarFileID = '';
+      if (avatarUrl) {
+        const ext = (avatarUrl.split('.').pop() || 'png').toLowerCase();
+        const cloudPath = 'avatars/' + Date.now() + '-' + Math.floor(Math.random() * 100000) + '.' + ext;
+        try {
+          const up = await wx.cloud.uploadFile({ cloudPath, filePath: avatarUrl });
+          avatarFileID = up.fileID;
+        } catch (e) {}
+      }
+      await db.collection('blessing').add({ data: { name: blessName, message: blessMsg, avatar: avatarFileID, createdAt: db.serverDate() } });
       this.setData({
-        blessings: [{ name: blessName, msg: blessMsg, time }, ...this.data.blessings],
-        blessName: '', blessMsg: ''
+        blessings: [{ name: blessName, msg: blessMsg, avatar: avatarFileID, time }, ...this.data.blessings],
+        blessName: '', blessMsg: '', avatarUrl: ''
       });
       wx.showToast({ title: '祝福已送出 💝', icon: 'success' });
     } catch (e) {
@@ -263,12 +275,27 @@ Page({
       const blessings = res.data.map(b => ({
         name: b.name,
         msg: b.message,
+        avatar: b.avatar || '',
         time: this.fmtTime(b.createdAt ? new Date(b.createdAt) : new Date()),
       }));
       this.setData({ blessings });
     } catch (e) {
       this.setData({ blessings: [] });
     }
+  },
+
+  // ===== 求签互动 =====
+  drawLot() {
+    if (this.data.lotDone) return;
+    this.setData({ lotShaking: true });
+    setTimeout(() => {
+      this.setData({ lotShaking: false, lotDone: true });
+    }, 1200);
+  },
+
+  // ===== 头像 =====
+  onChooseAvatar(e) {
+    this.setData({ avatarUrl: e.detail.avatarUrl });
   },
 
   // ===== 管理入口（点底部囍 5 次进入访客统计） =====

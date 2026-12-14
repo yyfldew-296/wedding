@@ -26,16 +26,21 @@ exports.main = async (event, context) => {
       if (t && (!map[oid].lastVisit || t > map[oid].lastVisit)) map[oid].lastVisit = t;
     });
 
-    // 祝福墙：openid -> 名字
+    // 祝福墙：openid -> 名字 + 头像
     const blessRes = await db.collection('blessing').limit(1000).get();
     const nameMap = {};
+    const avatarMap = {};
     (blessRes.data || []).forEach(b => {
-      if (b._openid && b.name) nameMap[b._openid] = b.name;
+      if (b._openid) {
+        if (b.name) nameMap[b._openid] = b.name;
+        if (b.avatar) avatarMap[b._openid] = b.avatar;
+      }
     });
 
     const persons = Object.keys(map).map(oid => ({
       openid: oid,
       name: nameMap[oid] || '未留名',
+      avatar: avatarMap[oid] || '',
       count: map[oid].count,
       lastVisit: map[oid].lastVisit ? map[oid].lastVisit.getTime() : null
     })).sort((a, b) => b.count - a.count);
