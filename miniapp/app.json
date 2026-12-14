@@ -5,9 +5,9 @@
   ],
   "window": {
     "navigationBarTitleText": "杨亦富 & 杨静静",
-    "navigationBarBackgroundColor": "#B03A2E",
-    "navigationBarTextStyle": "white",
-    "backgroundColor": "#F5EFE6"
+    "navigationBarBackgroundColor": "#FBF7F0",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FBF7F0"
   },
   "style": "v2",
   "sitemapLocation": "sitemap.json"

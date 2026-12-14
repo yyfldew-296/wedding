@@ -22,14 +22,15 @@
 
 <view class="main-wrap">
 
-  <!-- 1. 封面（国风） -->
+  <!-- 1. 封面（照片背景） -->
   <view class="scene cover-scene">
+    <image class="cover-photo" src="/images/cover.jpg" mode="aspectFill" />
+    <view class="cover-mask"></view>
     <view class="cover-inner">
-      <view class="seal cover-seal"><text>囍</text></view>
-      <text class="cover-xi">囍</text>
+      <text class="cover-label">WEDDING INVITATION</text>
       <view class="cover-names">杨亦富<text class="cover-amp">❤</text>杨静静</view>
-      <view class="cover-date"><text>2027.01.23 · 腊月十六</text></view>
-      <text class="cover-sub">初三同窗 · 十年重逢 · 余生有你</text>
+      <text class="cover-date">2027 . 01 . 23</text>
+      <text class="cover-sub">遇见你，是我最浪漫的一章</text>
     </view>
     <text class="cover-scroll">⌄</text>
   </view>
@@ -54,68 +55,7 @@
 
   <view class="divider"><text>❦</text></view>
 
-  <!-- 3. 我们的故事 -->
-  <view class="scene">
-    <text class="sec-title">我 们 的 故 事</text>
-    <view class="ornament">❦</view>
-    <view class="story-list">
-      <view class="story-item" wx:for="{{story}}" wx:key="index">
-        <view class="story-dot {{item.dot}}"></view>
-        <view class="story-card">
-          <image class="story-img" src="{{item.img}}" mode="aspectFill" lazy-load />
-          <text class="story-title">{{item.title}}</text>
-          <text class="story-text">{{item.text}}</text>
-          <block wx:if="{{item.lot}}">
-            <button class="lot-btn {{lotShaking ? 'shaking' : ''}}" bindtap="drawLot">{{lotDone ? '🀄 大吉' : '🀄 求一支签'}}</button>
-            <view class="lot-result {{lotDone ? 'show' : ''}}">大吉 · 心想事成</view>
-          </block>
-        </view>
-      </view>
-    </view>
-  </view>
-
-  <view class="divider"><text>❦</text></view>
-
-  <!-- 4. 倒计时 -->
-  <view class="scene">
-    <view class="glass-card">
-      <text class="sec-title">婚 礼 倒 计 时</text>
-      <view class="ornament">❦</view>
-      <text class="sec-subtitle">{{cdSubtitle}}</text>
-      <view class="countdown-grid">
-        <view class="cd-box"><text class="cd-num">{{cd.days}}</text><text class="cd-label">天</text></view>
-        <view class="cd-box"><text class="cd-num">{{cd.hours}}</text><text class="cd-label">时</text></view>
-        <view class="cd-box"><text class="cd-num">{{cd.mins}}</text><text class="cd-label">分</text></view>
-        <view class="cd-box"><text class="cd-num">{{cd.secs}}</text><text class="cd-label">秒</text></view>
-      </view>
-    </view>
-  </view>
-
-  <view class="divider"><text>❦</text></view>
-
-  <!-- 5. 时间线 -->
-  <view class="scene">
-    <view class="glass-card">
-      <text class="sec-title">爱 的 旅 程</text>
-      <view class="ornament">❦</view>
-      <view class="timeline">
-        <view class="tl-item" wx:for="{{timeline}}" wx:key="index">
-          <view class="tl-dot {{item.heart ? 'heart-dot' : ''}}">
-            <text wx:if="{{item.heart}}" class="tl-dot-heart">❤</text>
-          </view>
-          <view class="tl-card">
-            <text class="tl-date">{{item.date}}</text>
-            <text class="tl-title">{{item.title}}</text>
-            <text class="tl-desc">{{item.desc}}</text>
-          </view>
-        </view>
-      </view>
-    </view>
-  </view>
-
-  <view class="divider"><text>❦</text></view>
-
-  <!-- 6. 誓言 -->
+  <!-- 3. 誓言 -->
   <view class="scene">
     <view class="glass-card">
       <text class="sec-title">我 们 的 誓 言</text>
@@ -125,13 +65,11 @@
           <text class="vow-label">🤵 新郎</text>
           <text class="vow-name">杨亦富</text>
           <text class="vow-text">{{groomVow}}</text>
-          <view class="seal vow-seal"><text>囍</text></view>
         </view>
         <view class="vow-card">
           <text class="vow-label">👰 新娘</text>
           <text class="vow-name">杨静静</text>
           <text class="vow-text">{{brideVow}}</text>
-          <view class="seal vow-seal"><text>囍</text></view>
         </view>
       </view>
     </view>

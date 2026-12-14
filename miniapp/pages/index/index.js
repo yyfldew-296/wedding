@@ -8,41 +8,21 @@ Page({
     cd: { days: '00', hours: '00', mins: '00', secs: '00' },
     cdSubtitle: '每一天，都在靠近我们的家',
     visitText: '',
-    lotDone: false,
-    lotShaking: false,
     avatarUrl: '',
     venue: '贵州省铜仁市松桃苗族自治县乌罗镇杨立掌',
-    story: [
-      { img: '/images/story-school.jpg', title: '初三 · 那年', text: '初三那年，我们在一间教室，一句话也没说过。', dot: '' },
-      { img: '/images/story-letter.jpg', title: '十年 · 无联系', text: '两条平行线，各自走了十年，没有任何联系。', dot: 'break' },
-      { img: '/images/story-xiamen.jpg', title: '厦门 · 命运转弯', text: '2024.10.04 18:12，她推门进来的那一秒，命运转了弯。我把回程的高铁改签了。', dot: 'heart' },
-      { img: '/images/story-lot.jpg', title: '庙里 · 大吉', text: '庙里求签，我求得一支「大吉」——「我想跟她有一段姻缘。」', dot: 'seal', lot: true },
-      { img: '/images/story-gift.jpg', title: '温柔 · 心动', text: '递过去的那杯椰子水，让她第一次觉得：这个人，可以依赖。', dot: '' },
-      { img: '/images/story-anniversary.jpg', title: '相爱 · 100天', text: '2024.11.25，我们在一起。此后每一天，都是纪念日。', dot: '' },
-    ],
     photos: [
-      { jpg: '/images/w0.jpg', caption: '红墙囍灯，映着你的笑' },
-      { jpg: '/images/w1.jpg', caption: '手持喜字，眉眼皆是喜' },
       { jpg: '/images/w2.jpg', caption: '团扇石榴，许你一生' },
       { jpg: '/images/w3.jpg', caption: '你轻吻我手背，从此一生' },
       { jpg: '/images/w4.jpg', caption: '白纱黑礼服，并肩即心安' },
       { jpg: '/images/w5.jpg', caption: '你捧花，我比心，眼里皆是你' },
       { jpg: '/images/w6.jpg', caption: '复古沙发，白花瓣，岁月静好' },
-      { jpg: '/images/w7.jpg', caption: '团扇半遮，人比花娇' },
       { jpg: '/images/w8.jpg', caption: '一袭红，惊艳了绿意' },
       { jpg: '/images/w9.jpg', caption: '红底喜服，郑重许你余生' },
-      { jpg: '/images/w10.jpg', caption: '团扇倚颊，顾盼温柔' },
       { jpg: '/images/w11.jpg', caption: '白礼帽珍珠链，最温柔一眼' },
+      { jpg: '/images/w0.jpg', caption: '红墙囍灯，映着你的笑' },
     ],
-    timeline: [
-      { date: '初三', title: '同窗那年', desc: '同一间教室，一句话也没说过。', heart: true },
-      { date: '十年', title: '无联系', desc: '两条平行线，各自走了十年，没有任何联系。' },
-      { date: '2024.10.04', title: '厦门重逢', desc: '她推门进来的那一秒，命运转了弯。', heart: true },
-      { date: '2024.11.25', title: '相爱', desc: '从「在一起」开始，心有所属。' },
-      { date: '2027.01.23', title: '成家', desc: '在亲友见证下，结为夫妻。' },
-    ],
-    groomVow: '静静，初三那年我们没说过一句话，可十年后厦门重逢的那一刻，我就知道——这次不能再错过了。庙里那支「大吉」签，是我这辈子最虔诚的一次许愿。往后我会像那天递椰子水一样，把所有的温柔都给你。余生，换我来守护你。',
-    brideVow: '亦富，谢谢你十年后重新走进我的生命。你总说自己不浪漫，可你会改签车票、会记得每一个细节、会把最好的都留给我。从今天起，你在哪，家就在哪。往后余生，一起走。',
+    groomVow: '静静，遇见你，是我这辈子最好的运气。往后，我会牵着你的手，把平凡的每一天过成诗。余生很长，我想和你慢慢走。',
+    brideVow: '亦富，谢谢你把我规划进你的每一个未来。从今天起，你在哪，家就在哪。往后余生，一起走。',
     blessName: '',
     blessMsg: '',
     blessings: [],
@@ -280,15 +260,6 @@ Page({
     } catch (e) {
       this.setData({ blessings: [] });
     }
-  },
-
-  // ===== 求签互动 =====
-  drawLot() {
-    if (this.data.lotDone) return;
-    this.setData({ lotShaking: true });
-    setTimeout(() => {
-      this.setData({ lotShaking: false, lotDone: true });
-    }, 1200);
   },
 
   // ===== 头像 =====
