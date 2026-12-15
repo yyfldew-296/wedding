@@ -86,6 +86,17 @@ Page({
     this._autoResumeTimer = setTimeout(() => { this._autoPaused = false; }, 8000);
   },
 
+  // ===== 后台入口（点爱心5次进入访客统计） =====
+  onAdminTap() {
+    this._adminTaps = (this._adminTaps || 0) + 1;
+    if (this._adminTimer) clearTimeout(this._adminTimer);
+    this._adminTimer = setTimeout(() => { this._adminTaps = 0; }, 2000);
+    if (this._adminTaps >= 5) {
+      this._adminTaps = 0;
+      wx.navigateTo({ url: '/pages/admin/admin' });
+    }
+  },
+
   // ===== 音乐 =====
   initMusic() {
     const audio = wx.createInnerAudioContext();

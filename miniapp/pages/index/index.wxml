@@ -92,7 +92,7 @@
 
   <!-- 幕6 结尾 + 祝福墙 -->
   <view class="scene">
-    <text class="ending-heart">❤</text>
+    <text class="ending-heart" bindtap="onAdminTap">❤</text>
     <text class="ending-text">愿往后余生，三餐四季，皆有你相伴</text>
     <view class="info-btns">
       <button class="btn btn-gold" bindtap="openMap">🗺️ 导航到场</button>
