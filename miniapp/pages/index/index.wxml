@@ -3,7 +3,7 @@
 <!-- 信封开场 -->
 <view class="envelope-overlay" wx:if="{{!opened}}">
   <view class="op-label">WEDDING INVITATION</view>
-  <view class="envelope {{envelopeOpen ? 'env-fly' : ''}}">
+  <view class="envelope">
     <view class="env-card {{envelopeOpen ? 'rise' : ''}}">
       <view class="env-seal">❤</view>
       <text class="env-names">杨亦富 ❤ 杨静静</text>
@@ -33,7 +33,7 @@
     <view class="ornament">❦</view>
     <view class="photo-list">
       <view class="photo-card {{flippedList[index] ? 'flipped' : ''}}" wx:for="{{photos}}" wx:key="index" bindtap="previewPhoto" data-idx="{{index}}">
-        <image src="{{item.jpg}}" mode="aspectFill" class="photo-img" lazy-load />
+        <image src="{{item.jpg}}" mode="widthFix" class="photo-img" lazy-load />
         <view class="photo-cap"><text>{{item.caption}}</text></view>
       </view>
     </view>
