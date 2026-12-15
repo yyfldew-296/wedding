@@ -120,24 +120,31 @@ Page({
       ctx.scale(dpr, dpr);
       const W = res[0].width, H = res[0].height;
       const particles = [];
-      for (let i = 0; i < 30; i++) {
+      for (let i = 0; i < 42; i++) {
         particles.push({
           x: Math.random() * W, y: Math.random() * H,
-          s: Math.random() * 3 + 1.5,
-          vy: Math.random() * 0.4 + 0.1,
+          s: Math.random() * 4 + 2,
+          vy: Math.random() * 0.5 + 0.15,
           vx: (Math.random() - 0.5) * 0.4,
-          o: Math.random() * 0.4 + 0.15,
-          gold: Math.random() < 0.6,
+          o: Math.random() * 0.5 + 0.2,
+          gold: Math.random() < 0.5,
+          heart: Math.random() < 0.35,
         });
       }
       const loop = () => {
         ctx.clearRect(0, 0, W, H);
         particles.forEach(p => {
           p.y += p.vy; p.x += p.vx + Math.sin(p.y * 0.01) * 0.4;
-          if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; }
+          if (p.y > H + 30) { p.y = -30; p.x = Math.random() * W; }
           ctx.globalAlpha = p.o;
-          ctx.fillStyle = p.gold ? '#B8944E' : '#F3DDE0';
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, Math.PI * 2); ctx.fill();
+          if (p.heart) {
+            ctx.fillStyle = '#D98A8A';
+            ctx.font = (p.s * 3) + 'px serif';
+            ctx.fillText('❤', p.x, p.y);
+          } else {
+            ctx.fillStyle = p.gold ? '#B8944E' : '#F3DDE0';
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, Math.PI * 2); ctx.fill();
+          }
         });
         ctx.globalAlpha = 1;
         self.data._particleTimer = setTimeout(() => loop(), 50);

@@ -77,7 +77,8 @@ button.open-btn::after { border: none; }
 .photo-card.fx-1 { transform: translateX(180rpx) rotate(12deg) scale(0.7); }
 .photo-card.fx-2 { transform: scale(0.5); }
 .photo-card.fx-3 { transform: scaleX(0); }
-.photo-card.flipped { transform: none; opacity: 1; }
+.photo-card.flipped { transform: none; opacity: 1; animation: cardGlow 3.2s ease-in-out infinite; }
+@keyframes cardGlow { 0%,100% { box-shadow: 0 30rpx 70rpx rgba(120,90,60,0.2); } 50% { box-shadow: 0 22rpx 90rpx rgba(201,168,117,0.55); } }
 .photo-img { width: 100%; display: block; }
 .photo-cap { position: absolute; bottom: 0; left: 0; right: 0; padding: 60rpx 24rpx 20rpx; background: linear-gradient(transparent, rgba(0,0,0,0.55)); }
 .photo-cap text { color: #fff; font-size: 28rpx; letter-spacing: 3rpx; }
