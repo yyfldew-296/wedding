@@ -7,7 +7,7 @@ page { background: linear-gradient(180deg, #FFF9F0 0%, #F6E8D8 50%, #EFE2CC 100%
 /* ============ 信封开场 ============ */
 .envelope-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999; background: radial-gradient(ellipse at 50% 30%, #FFF9F0 0%, #F6E8D8 55%, #EFE2CC 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .op-label { font-size: 24rpx; letter-spacing: 12rpx; color: #B8944E; margin-bottom: 60rpx; animation: fadeDown 0.8s ease-out 0.3s both; }
-.envelope { position: relative; width: 500rpx; height: 340rpx; perspective: 1000rpx; animation: envIn 1s ease-out both; }
+.envelope { position: relative; width: 500rpx; height: 340rpx; animation: envIn 1s ease-out both, levitate 3.5s ease-in-out 1.5s infinite; }
 .env-pocket { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #FBF4E8, #EFE2CC); border: 2rpx solid rgba(201,168,117,0.55); border-radius: 16rpx; box-shadow: 0 40rpx 90rpx rgba(120,90,60,0.25); }
 .env-pocket::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 16rpx 16rpx 0 0; background: linear-gradient(180deg, #F6ECDA 0%, #F1E5CF 50%, #EAD9C0 50%); }
 .env-flap { position: absolute; top: 0; left: 0; width: 100%; height: 50%; z-index: 3; background: linear-gradient(180deg, #F9F0E0, #EBDCC2); transform-origin: top center; transition: opacity 0.5s ease, transform 0.7s ease; border-radius: 16rpx 16rpx 0 0; }
@@ -24,6 +24,7 @@ button.open-btn::after { border: none; }
 @keyframes fadeDown { from { opacity: 0; transform: translateY(-20rpx); } to { opacity: 1; transform: translateY(0); } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(30rpx); } to { opacity: 1; transform: translateY(0); } }
 @keyframes envIn { from { opacity: 0; transform: scale(0.7) translateY(40rpx); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes levitate { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-16rpx); } }
 
 /* ============ 主容器 ============ */
 .main-wrap { position: relative; z-index: 2; }
@@ -41,7 +42,8 @@ button.open-btn::after { border: none; }
 .ornament { color: #C9A875; font-size: 26rpx; margin: 16rpx 0; }
 
 /* 封面 */
-.cover-names { font-size: 56rpx; letter-spacing: 10rpx; color: #4A3A30; }
+.cover-names { font-size: 56rpx; letter-spacing: 10rpx; color: #4A3A30; animation: nameIn 1.2s ease-out both; }
+@keyframes nameIn { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
 .cover-date { margin-top: 30rpx; font-size: 32rpx; letter-spacing: 6rpx; color: #B8944E; }
 .cover-sub { margin-top: 18rpx; font-size: 28rpx; letter-spacing: 4rpx; color: #8A7A6E; }
 .cover-photo { margin-top: 50rpx; width: 66vw; max-width: 560rpx; height: 74vw; max-height: 700rpx; border-radius: 20rpx; overflow: hidden; box-shadow: 0 40rpx 100rpx rgba(120,90,60,0.25); border: 6rpx solid rgba(201,168,117,0.4); }
@@ -76,6 +78,7 @@ button.open-btn::after { border: none; }
 .btn-gold { background: linear-gradient(135deg, #d9b87a, #b8944e); color: #fff; border: none; box-shadow: 0 14rpx 40rpx rgba(201,168,117,0.35); }
 .btn-ghost { background: rgba(255,255,255,0.7); color: #B8944E; border: 2rpx solid #C9A875; }
 button.btn-gold::after, button.btn-ghost::after { border: none; }
+.btn-gold:active, .btn-ghost:active, .open-btn:active { transform: scale(0.95); }
 
 /* 倒计时 */
 .countdown { display: flex; margin-top: 30rpx; }
