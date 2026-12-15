@@ -32,6 +32,7 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: 
 .music-btn { position: fixed; top: 18px; right: 18px; z-index: 1000; width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,0.82); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(120,90,60,0.12); font-size: 20px; cursor: pointer; color: var(--gold); display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
 .music-btn.playing { animation: spin 4s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+#particle-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 .progress-bar { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 1001; background: transparent; }
 .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--rose), var(--gold)); transition: width 0.25s ease; }
 .section { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 72px 24px; position: relative; }
@@ -105,6 +106,8 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: 
 
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
+.photo-item.reveal { opacity: 0; transform: scale(0.82) translateY(36px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.photo-item.reveal.visible { opacity: 1; transform: scale(1) translateY(0); }
 
 .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 1000; display: flex; align-items: center; justify-content: center; flex-direction: column; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
 .lightbox.open { opacity: 1; pointer-events: auto; }
@@ -130,6 +133,7 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: 
 
 <button class="music-btn" id="music-btn" aria-label="背景音乐">🎵</button>
 <audio id="bgm" loop preload="auto" autoplay playsinline webkit-playsinline x5-playsinline></audio>
+<canvas id="particle-canvas"></canvas>
 <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
 
 <!-- 1. 封面 -->
@@ -264,6 +268,30 @@ function navLightbox(dir) { let n = currentPhotoIdx + dir; if (n < 0 || n >= PHO
 function updateLightbox() { const p = PHOTOS[currentPhotoIdx]; document.getElementById('lb-img').src = p.src; document.getElementById('lb-caption').textContent = p.caption; document.getElementById('lb-counter').textContent = (currentPhotoIdx + 1) + ' / ' + PHOTOS.length; }
 document.addEventListener('keydown', e => { if (!document.getElementById('lightbox').classList.contains('open')) return; if (e.key === 'Escape') closeLightbox(); if (e.key === 'ArrowLeft') navLightbox(-1); if (e.key === 'ArrowRight') navLightbox(1); });
 document.getElementById('lightbox').addEventListener('click', e => { if (e.target === e.currentTarget) closeLightbox(); });
+
+// ===== 漂浮粒子特效 =====
+const pcanvas = document.getElementById('particle-canvas');
+const pctx = pcanvas.getContext('2d');
+function resizeParticles() { pcanvas.width = window.innerWidth; pcanvas.height = window.innerHeight; }
+window.addEventListener('resize', resizeParticles); resizeParticles();
+const particleColors = ['#C9A96E', '#D4A5A5', '#EBD9BC'];
+const particles = Array.from({ length: 36 }, () => ({
+  x: Math.random() * pcanvas.width, y: Math.random() * pcanvas.height,
+  s: Math.random() * 5 + 2.5, vy: Math.random() * 0.5 + 0.15, vx: (Math.random() - 0.5) * 0.3,
+  o: Math.random() * 0.5 + 0.15, c: particleColors[Math.floor(Math.random() * 3)]
+}));
+function animateParticles() {
+  pctx.clearRect(0, 0, pcanvas.width, pcanvas.height);
+  particles.forEach(p => {
+    p.y += p.vy; p.x += p.vx + Math.sin(p.y * 0.02) * 0.3;
+    if (p.y > pcanvas.height + 20) { p.y = -20; p.x = Math.random() * pcanvas.width; }
+    pctx.globalAlpha = p.o; pctx.fillStyle = p.c;
+    pctx.beginPath(); pctx.arc(p.x, p.y, p.s, 0, Math.PI * 2); pctx.fill();
+  });
+  pctx.globalAlpha = 1;
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
 
 const bgm = document.getElementById('bgm');
 const musicBtn = document.getElementById('music-btn');

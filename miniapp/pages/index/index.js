@@ -121,7 +121,7 @@ Page({
           h.y += h.vy; h.x += h.vx + Math.sin(h.y * 0.02) * 0.2;
           if (h.y > H + 20) { h.y = -20; h.x = Math.random() * W; }
           ctx.globalAlpha = h.o;
-          ctx.fillStyle = '#d47060';
+          ctx.fillStyle = '#C9A96E';
           ctx.font = `${h.s}px serif`;
           ctx.fillText('❤', h.x, h.y);
         });
