@@ -50,6 +50,17 @@ Page({
     if (this.data._particleTimer) clearTimeout(this.data._particleTimer);
   },
 
+  // ===== 上滑开启 =====
+  touchStart(e) {
+    this._startY = e.touches[0].clientY;
+  },
+  touchEnd(e) {
+    const endY = e.changedTouches[0].clientY;
+    if (this._startY && this._startY - endY > 60) {
+      this.openInvitation();
+    }
+  },
+
   // ===== 照片封面开场 =====
   openInvitation() {
     if (this.data.openingOut) return;

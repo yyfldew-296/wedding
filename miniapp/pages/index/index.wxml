@@ -1,7 +1,7 @@
 <!-- 奶油风婚礼请柬 -->
 
 <!-- 开场：照片封面 -->
-<view class="opening {{openingOut ? 'out' : ''}}" wx:if="{{!opened}}">
+<view class="opening {{openingOut ? 'out' : ''}}" wx:if="{{!opened}}" bindtouchstart="touchStart" bindtouchend="touchEnd">
   <image class="op-photo" src="/images/cover.jpg" mode="aspectFill" />
   <view class="op-mask"></view>
   <view class="op-content">
@@ -10,7 +10,10 @@
     <text class="op-date">2027 . 01 . 23</text>
     <text class="op-sub">遇见你，是我最浪漫的一章</text>
   </view>
-  <button class="open-btn" bindtap="openInvitation">开 启 我 们 的 幸 福 故 事</button>
+  <view class="op-swipe" bindtap="openInvitation">
+    <text class="op-swipe-text">向上滑动 · 开启邀请</text>
+    <text class="op-swipe-arrow">⌃</text>
+  </view>
 </view>
 
 <view class="main-wrap">
@@ -29,7 +32,7 @@
     <text class="sec-title">幸 福 瞬 间</text>
     <view class="ornament">❦</view>
     <view class="photo-list">
-      <view class="photo-card from-{{index % 2 == 0 ? 'left' : 'right'}} {{flippedList[index] ? 'flipped' : ''}}" wx:for="{{photos}}" wx:key="index" bindtap="previewPhoto" data-idx="{{index}}">
+      <view class="photo-card fx-{{index % 4}} {{flippedList[index] ? 'flipped' : ''}}" wx:for="{{photos}}" wx:key="index" bindtap="previewPhoto" data-idx="{{index}}">
         <image src="{{item.jpg}}" mode="widthFix" class="photo-img" lazy-load />
         <view class="photo-cap"><text>{{item.caption}}</text></view>
       </view>
