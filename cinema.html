@@ -66,6 +66,13 @@ canvas { display: block; }
 .cover-photo img { width: 100%; height: 100%; object-fit: cover; animation: kenburns 14s ease-in-out infinite alternate; }
 @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.12); } }
 
+/* 我们的故事 */
+.story-list { width: 100%; max-width: 560px; }
+.story-item { margin-bottom: 32px; }
+.story-img { width: 100%; border-radius: 14px; border: 3px solid rgba(201,168,117,0.4); box-shadow: 0 20px 50px rgba(120,90,60,0.16); display: block; aspect-ratio: 4/3; object-fit: cover; }
+.story-title { font-family: var(--serif, serif); font-size: 1.1rem; color: var(--gold-deep); letter-spacing: 3px; margin-top: 14px; display: block; }
+.story-text { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.8; margin-top: 6px; letter-spacing: 1px; }
+
 /* 3D 旋转相册（轮播） */
 .carousel-scene { perspective: 1300px; width: 100%; height: 420px; display: flex; justify-content: center; align-items: center; margin-top: 20px; }
 .carousel { position: relative; width: 190px; height: 250px; transform-style: preserve-3d; animation: carouselSpin 36s linear infinite; }
@@ -171,6 +178,12 @@ canvas { display: block; }
   </section>
 
   <section class="scene">
+    <div class="sec-title reveal">我 们 的 故 事</div>
+    <div class="ornament reveal">❦</div>
+    <div class="story-list" id="story-list"></div>
+  </section>
+
+  <section class="scene">
     <div class="sec-title reveal">幸 福 瞬 间</div>
     <div class="ornament reveal">❦</div>
     <div class="carousel-scene"><div class="carousel" id="carousel"></div></div>
@@ -248,15 +261,27 @@ canvas { display: block; }
 <script>
 const WEDDING_DATE = new Date('2027-01-23T10:18:00');
 const PHOTOS = [
+  { src: 'photos/w0.jpg', caption: '红墙囍灯，映着你的笑' },
+  { src: 'photos/w1.jpg', caption: '手持喜字，眉眼皆是喜' },
   { src: 'photos/w2.jpg', caption: '团扇石榴，许你一生' },
   { src: 'photos/w3.jpg', caption: '你轻吻我手背，从此一生' },
   { src: 'photos/w4.jpg', caption: '白纱黑礼服，并肩即心安' },
   { src: 'photos/w5.jpg', caption: '你捧花，我比心，眼里皆是你' },
   { src: 'photos/w6.jpg', caption: '复古沙发，白花瓣，岁月静好' },
+  { src: 'photos/w7.jpg', caption: '团扇半遮，人比花娇' },
   { src: 'photos/w8.jpg', caption: '一袭红，惊艳了绿意' },
   { src: 'photos/w9.jpg', caption: '红底喜服，郑重许你余生' },
+  { src: 'photos/w10.jpg', caption: '团扇倚颊，顾盼温柔' },
   { src: 'photos/w11.jpg', caption: '白礼帽珍珠链，最温柔一眼' },
-  { src: 'photos/w0.jpg', caption: '红墙囍灯，映着你的笑' },
+];
+const STORY = [
+  { img: 'photos/story-school.jpg', title: '初中 · 同窗', text: '初三那年，我们在一间教室，一句话也没说过。' },
+  { img: 'photos/story-letter.jpg', title: '十年 · 无联系', text: '两条平行线，各自走了十年。' },
+  { img: 'photos/story-xiamen.jpg', title: '厦门 · 重逢', text: '2024.10.04，她推门进来的那一秒，命运转了弯。' },
+  { img: 'photos/story-lot.jpg', title: '庙里 · 大吉', text: '我求得一支「大吉」——我想跟她有一段姻缘。' },
+  { img: 'photos/story-gift.jpg', title: '温柔 · 心动', text: '递过去的那杯椰子水，让她第一次觉得可以依赖。' },
+  { img: 'photos/story-temple.jpg', title: '求签 · 晚霞', text: '土地庙的晚霞，见证了那支大吉签。' },
+  { img: 'photos/story-anniversary.jpg', title: '相爱 · 100天', text: '2024.11.25，我们在一起了。' },
 ];
 let currentPhotoIdx = 0;
 
@@ -265,10 +290,10 @@ const oc = document.getElementById('opening-canvas');
 const octx = oc.getContext('2d');
 function resizeOC() { oc.width = innerWidth; oc.height = innerHeight; }
 resizeOC(); addEventListener('resize', resizeOC);
-const golds = Array.from({ length: 45 }, () => ({ x: Math.random()*oc.width, y: Math.random()*oc.height, s: Math.random()*2.5+1, vy: Math.random()*0.4+0.1, vx: (Math.random()-0.5)*0.3, o: Math.random()*0.4+0.15 }));
+const golds = Array.from({ length: 55 }, () => ({ x: Math.random()*oc.width, y: Math.random()*oc.height, s: Math.random()*3.5+2, vy: Math.random()*0.5+0.15, vx: (Math.random()-0.5)*0.3, o: Math.random()*0.5+0.2, heart: Math.random() < 0.35 }));
 function drawGold() {
   octx.clearRect(0,0,oc.width,oc.height);
-  golds.forEach(p => { p.y += p.vy; p.x += p.vx + Math.sin(p.y*0.01)*0.3; if (p.y > oc.height+20) { p.y = -20; p.x = Math.random()*oc.width; } octx.globalAlpha = p.o; octx.fillStyle = '#B8944E'; octx.beginPath(); octx.arc(p.x, p.y, p.s, 0, Math.PI*2); octx.fill(); });
+  golds.forEach(p => { p.y += p.vy; p.x += p.vx + Math.sin(p.y*0.01)*0.3; if (p.y > oc.height+25) { p.y = -25; p.x = Math.random()*oc.width; } octx.globalAlpha = p.o; if (p.heart) { octx.fillStyle = '#D98A8A'; octx.font = (p.s*2.6) + 'px serif'; octx.fillText('❤', p.x, p.y); } else { octx.fillStyle = '#B8944E'; octx.beginPath(); octx.arc(p.x, p.y, p.s, 0, Math.PI*2); octx.fill(); } });
   octx.globalAlpha = 1;
   requestAnimationFrame(drawGold);
 }
@@ -301,6 +326,20 @@ document.getElementById('open-btn').addEventListener('click', () => {
 const revealObserver = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.15 });
 function observeReveals(root) { (root || document).querySelectorAll('.reveal:not(.visible)').forEach(el => revealObserver.observe(el)); }
 observeReveals();
+
+// ===== 我们的故事 =====
+function renderStory() {
+  const list = document.getElementById('story-list');
+  list.innerHTML = STORY.map(s => `
+    <div class="story-item reveal">
+      <img class="story-img" src="${s.img}" alt="${s.title}" loading="lazy">
+      <div class="story-title">${s.title}</div>
+      <div class="story-text">${s.text}</div>
+    </div>
+  `).join('');
+  observeReveals(list);
+}
+renderStory();
 
 // ===== 3D 旋转相册 =====
 function renderCarousel() {

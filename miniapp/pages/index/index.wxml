@@ -17,7 +17,20 @@
     </view>
   </view>
 
-  <!-- 幕2 幸福相册 -->
+  <!-- 幕2 我们的故事 -->
+  <view class="scene">
+    <text class="sec-title">我 们 的 故 事</text>
+    <view class="ornament">❦</view>
+    <view class="story-list">
+      <view class="story-item" wx:for="{{story}}" wx:key="index">
+        <image src="{{item.img}}" mode="aspectFill" class="story-img" lazy-load />
+        <text class="story-title">{{item.title}}</text>
+        <text class="story-text">{{item.text}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 幕3 幸福相册 -->
   <view class="scene">
     <text class="sec-title">幸 福 瞬 间</text>
     <view class="ornament">❦</view>
