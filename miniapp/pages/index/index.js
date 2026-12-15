@@ -2,8 +2,6 @@ const app = getApp();
 
 Page({
   data: {
-    opened: false,
-    openingOut: false,
     musicPlaying: false,
     cd: { days: '00', hours: '00', mins: '00', secs: '00' },
     cdSubtitle: '每一天，都在靠近我们的家',
@@ -40,6 +38,7 @@ Page({
     this.initBlessings();
     this.recordVisit();
     this.initPhotoFlip();
+    this.startAutoScroll();
     wx.showShareMenu({ withShareTicket: true, menus: ['shareAppMessage', 'shareTimeline'] });
   },
 
@@ -48,28 +47,31 @@ Page({
     if (this.data._audio) { this.data._audio.destroy(); }
     if (this.data._heartTimer) clearTimeout(this.data._heartTimer);
     if (this.data._particleTimer) clearTimeout(this.data._particleTimer);
+    if (this._autoScrollTimer) clearInterval(this._autoScrollTimer);
+    if (this._autoResumeTimer) clearTimeout(this._autoResumeTimer);
   },
 
-  // ===== 上滑开启 =====
-  touchStart(e) {
-    this._startY = e.touches[0].clientY;
-  },
-  touchEnd(e) {
-    const endY = e.changedTouches[0].clientY;
-    if (this._startY && this._startY - endY > 60) {
-      this.openInvitation();
-    }
+  // ===== 自动下滑 =====
+  startAutoScroll() {
+    if (this._autoScrollTimer) return;
+    const info = wx.getSystemInfoSync();
+    this._winH = info.windowHeight;
+    wx.createSelectorQuery().select('.main-wrap').boundingClientRect(rect => {
+      if (rect) this._maxScroll = Math.max(1, rect.height - this._winH);
+      this._autoScrollTop = 0;
+      this._autoScrollTimer = setInterval(() => {
+        if (this._autoPaused) return;
+        this._autoScrollTop += 2;
+        if (this._maxScroll && this._autoScrollTop >= this._maxScroll) this._autoScrollTop = 0;
+        wx.pageScrollTo({ scrollTop: this._autoScrollTop, duration: 40 });
+      }, 40);
+    }).exec();
   },
 
-  // ===== 照片封面开场 =====
-  openInvitation() {
-    if (this.data.openingOut) return;
-    this.setData({ openingOut: true });
-    // 用户手势触发时开始播放音乐
-    this.toggleMusic();
-    setTimeout(() => {
-      this.setData({ opened: true });
-    }, 800);
+  pauseAutoScroll() {
+    this._autoPaused = true;
+    if (this._autoResumeTimer) clearTimeout(this._autoResumeTimer);
+    this._autoResumeTimer = setTimeout(() => { this._autoPaused = false; }, 8000);
   },
 
   // ===== 音乐 =====
