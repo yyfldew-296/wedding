@@ -2,15 +2,15 @@ const app = getApp();
 
 Page({
   data: {
-    splashDone: false,
+    opened: false,
+    envelopeOpen: false,
     musicPlaying: false,
-    scrollPercent: 0,
     cd: { days: '00', hours: '00', mins: '00', secs: '00' },
     cdSubtitle: '每一天，都在靠近我们的家',
     visitText: '',
     avatarUrl: '',
     flippedList: [],
-    venue: '贵州省铜仁市松桃苗族自治县乌罗镇杨立掌',
+    venue: '贵州省铜仁市松桃苗族自治县乌罗镇杨立掌组',
     photos: [
       { jpg: '/images/w2.jpg', caption: '团扇石榴，许你一生' },
       { jpg: '/images/w3.jpg', caption: '你轻吻我手背，从此一生' },
@@ -29,51 +29,45 @@ Page({
     blessings: [],
     timer: null,
     _audio: null,
-    _heartTimer: null
+    _heartTimer: null,
+    _particleTimer: null
   },
 
   onLoad() {
-    setTimeout(() => this.setData({ splashDone: true }), 1500);
     this.initMusic();
-    this.startHeartRain();
+    this.startParticles();
     this.startCountdown();
     this.initBlessings();
     this.recordVisit();
-    this.startAutoScroll();
     this.initPhotoFlip();
-    // 开启分享
     wx.showShareMenu({ withShareTicket: true, menus: ['shareAppMessage', 'shareTimeline'] });
-  },
-
-  onPageScroll(e) {
-    if (!this._maxScroll) {
-      const info = wx.getSystemInfoSync();
-      this._winH = info.windowHeight;
-      wx.createSelectorQuery().select('.main-wrap').boundingClientRect(rect => {
-        if (rect) this._maxScroll = Math.max(1, rect.height - this._winH);
-      }).exec();
-    }
-    if (this._maxScroll) {
-      this.setData({ scrollPercent: Math.min(100, Math.round(e.scrollTop / this._maxScroll * 100)) });
-    }
   },
 
   onUnload() {
     if (this.data.timer) clearInterval(this.data.timer);
     if (this.data._audio) { this.data._audio.destroy(); }
     if (this.data._heartTimer) clearTimeout(this.data._heartTimer);
-    if (this._autoScrollTimer) clearInterval(this._autoScrollTimer);
-    if (this._autoResumeTimer) clearTimeout(this._autoResumeTimer);
+    if (this.data._particleTimer) clearTimeout(this.data._particleTimer);
+  },
+
+  // ===== 信封开场 =====
+  openEnvelope() {
+    if (this.data.envelopeOpen) return;
+    this.setData({ envelopeOpen: true });
+    // 用户手势触发时开始播放音乐
+    this.toggleMusic();
+    setTimeout(() => {
+      this.setData({ opened: true });
+    }, 1800);
   },
 
   // ===== 音乐 =====
   initMusic() {
     const audio = wx.createInnerAudioContext();
     audio.loop = true;
-    audio.autoplay = true;           // 设置 src 后自动播放
-    audio.obeyMuteSwitch = false;   // iOS 静音键时也出声
+    audio.autoplay = false;
+    audio.obeyMuteSwitch = false;
     this.data._audio = audio;
-    // 背景音乐：云存储文件（动态取临时链接，避免硬编码会过期的 URL）
     const fileID = 'cloud://test-1-d6g0l7kz6a6b42bf2.7465-test-1-d6g0l7kz6a6b42bf2-1557035142/music/bgm.mp3';
     wx.cloud.getTempFileURL({
       fileList: [fileID],
@@ -89,19 +83,21 @@ Page({
 
   toggleMusic() {
     const audio = this.data._audio;
+    if (!audio || !audio.src) { this.setData({ musicPlaying: false }); return; }
     if (this.data.musicPlaying) {
       audio.pause();
+      this.setData({ musicPlaying: false });
     } else {
       audio.play();
+      this.setData({ musicPlaying: true });
     }
-    this.setData({ musicPlaying: !this.data.musicPlaying });
   },
 
-  // ===== 爱心雨 =====
-  startHeartRain() {
+  // ===== 金色粒子 + 花瓣 =====
+  startParticles() {
     const self = this;
     const query = wx.createSelectorQuery();
-    query.select('#heartCanvas').fields({ node: true, size: true }).exec(res => {
+    query.select('#particleCanvas').fields({ node: true, size: true }).exec(res => {
       if (!res[0] || !res[0].node) return;
       const canvas = res[0].node;
       const ctx = canvas.getContext('2d');
@@ -110,28 +106,28 @@ Page({
       canvas.height = res[0].height * dpr;
       ctx.scale(dpr, dpr);
       const W = res[0].width, H = res[0].height;
-      const hearts = [];
-      for (let i = 0; i < 18; i++) {
-        hearts.push({
+      const particles = [];
+      for (let i = 0; i < 30; i++) {
+        particles.push({
           x: Math.random() * W, y: Math.random() * H,
-          s: Math.random() * 14 + 8,
-          vy: Math.random() * 0.5 + 0.2,
-          vx: (Math.random() - 0.5) * 0.3,
-          o: Math.random() * 0.25 + 0.08,
+          s: Math.random() * 3 + 1.5,
+          vy: Math.random() * 0.4 + 0.1,
+          vx: (Math.random() - 0.5) * 0.4,
+          o: Math.random() * 0.4 + 0.15,
+          gold: Math.random() < 0.6,
         });
       }
       const loop = () => {
         ctx.clearRect(0, 0, W, H);
-        hearts.forEach(h => {
-          h.y += h.vy; h.x += h.vx + Math.sin(h.y * 0.02) * 0.2;
-          if (h.y > H + 20) { h.y = -20; h.x = Math.random() * W; }
-          ctx.globalAlpha = h.o;
-          ctx.fillStyle = '#C9A96E';
-          ctx.font = `${h.s}px serif`;
-          ctx.fillText('❤', h.x, h.y);
+        particles.forEach(p => {
+          p.y += p.vy; p.x += p.vx + Math.sin(p.y * 0.01) * 0.4;
+          if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; }
+          ctx.globalAlpha = p.o;
+          ctx.fillStyle = p.gold ? '#B8944E' : '#F3DDE0';
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, Math.PI * 2); ctx.fill();
         });
         ctx.globalAlpha = 1;
-        self.data._heartTimer = setTimeout(() => loop(), 50);
+        self.data._particleTimer = setTimeout(() => loop(), 50);
       };
       loop();
     });
@@ -160,35 +156,10 @@ Page({
     this.data.timer = setInterval(tick, 1000);
   },
 
-  // ===== 自动下滑 =====
-  startAutoScroll() {
-    if (this._autoScrollTimer) return;
-    const info = wx.getSystemInfoSync();
-    this._winH = info.windowHeight;
-    wx.createSelectorQuery().select('.main-wrap').boundingClientRect(rect => {
-      if (rect) this._maxScroll = Math.max(1, rect.height - this._winH);
-      this._autoScrollTop = 0;
-      this._autoScrollTimer = setInterval(() => {
-        if (this._autoPaused) return;
-        this._autoScrollTop += 2;
-        if (this._maxScroll && this._autoScrollTop >= this._maxScroll) {
-          this._autoScrollTop = 0;
-        }
-        wx.pageScrollTo({ scrollTop: this._autoScrollTop, duration: 40 });
-      }, 40);
-    }).exec();
-  },
-
-  pauseAutoScroll() {
-    this._autoPaused = true;
-    if (this._autoResumeTimer) clearTimeout(this._autoResumeTimer);
-    this._autoResumeTimer = setTimeout(() => { this._autoPaused = false; }, 8000);
-  },
-
-  // ===== 图片翻转入场 =====
+  // ===== 图片 3D 翻转入场 =====
   initPhotoFlip() {
     const observer = wx.createIntersectionObserver(this);
-    observer.relativeToViewport().observe('.photo-full', (res) => {
+    observer.relativeToViewport().observe('.photo-card', (res) => {
       if (res.intersectionRatio > 0 && res.dataset && res.dataset.idx !== undefined) {
         const idx = res.dataset.idx;
         if (!this.data.flippedList[idx]) {
@@ -200,7 +171,7 @@ Page({
     });
   },
 
-  // ===== 照片预览（小程序原生） =====
+  // ===== 照片预览 =====
   previewPhoto(e) {
     const idx = e.currentTarget.dataset.idx;
     wx.previewImage({
@@ -209,7 +180,7 @@ Page({
     });
   },
 
-  // ===== 复制地址（小程序原生API） =====
+  // ===== 复制地址 =====
   copyAddress() {
     wx.setClipboardData({
       data: this.data.venue,
@@ -217,7 +188,7 @@ Page({
     });
   },
 
-  // ===== 地图导航（小程序原生地图） =====
+  // ===== 地图导航 =====
   openMap() {
     wx.openLocation({
       latitude: 28.0728,
@@ -237,11 +208,7 @@ Page({
     return `${d.getMonth()+1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`;
   },
 
-  // ===== 来访记录（云开发） =====
   async recordVisit() {
-    // 每次启动小程序记一次（云端按 openid 自动区分「同一个人」）
-    if (app.globalData.visitCounted) { this.loadVisitCount(); return; }
-    app.globalData.visitCounted = true;
     try {
       const db = wx.cloud.database();
       await db.collection('counter').add({ data: { createdAt: db.serverDate() } });
@@ -256,10 +223,14 @@ Page({
       const res = await wx.cloud.callFunction({ name: 'getStats' });
       const data = res.result || {};
       const n = data.uniqueVisitors || 0;
-      this.setData({ visitText: '已有 ' + n + ' 位来宾 · 共同见证我们的幸福' });
+      this.setData({ visitText: '已有 ' + n + ' 位来宾 · 共同见证' });
     } catch (e) {
       this.setData({ visitText: '' });
     }
+  },
+
+  onChooseAvatar(e) {
+    this.setData({ avatarUrl: e.detail.avatarUrl });
   },
 
   async submitBlessing() {
@@ -307,29 +278,13 @@ Page({
     }
   },
 
-  // ===== 头像 =====
-  onChooseAvatar(e) {
-    this.setData({ avatarUrl: e.detail.avatarUrl });
-  },
-
-  // ===== 管理入口（点底部囍 5 次进入访客统计） =====
-  onEndXiTap() {
-    this._xiTaps = (this._xiTaps || 0) + 1;
-    if (this._xiTimer) clearTimeout(this._xiTimer);
-    this._xiTimer = setTimeout(() => { this._xiTaps = 0; }, 2000);
-    if (this._xiTaps >= 5) {
-      this._xiTaps = 0;
-      wx.navigateTo({ url: '/pages/admin/admin' });
-    }
-  },
-
   // ===== 分享 =====
   onShareAppMessage() {
     return {
       title: '杨亦富 ❤ 杨静静 | 婚礼请柬',
-      desc: '2027年1月23日 · 腊月十六 · 诚邀您的见证',
+      desc: '2027年1月23日 · 腊月十六 · 期待您的见证',
       path: '/pages/index/index',
-      imageUrl: '/images/PQ4A5238.jpg',
+      imageUrl: '/images/cover.jpg',
     };
   },
 

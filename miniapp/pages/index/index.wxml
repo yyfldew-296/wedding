@@ -1,138 +1,137 @@
-<!-- 婚礼请柬 -->
+<!-- 奶油风婚礼请柬 -->
 
-<!-- 加载屏 -->
-<view class="splash" wx:if="{{!splashDone}}">
-  <view class="splash-ring"></view>
-  <text class="splash-xi">囍</text>
-  <text class="splash-names">杨亦富 & 杨静静</text>
+<!-- 信封开场 -->
+<view class="envelope-overlay" wx:if="{{!opened}}">
+  <view class="op-label">WEDDING INVITATION</view>
+  <view class="envelope {{envelopeOpen ? 'env-fly' : ''}}">
+    <view class="env-card {{envelopeOpen ? 'rise' : ''}}">
+      <view class="env-seal">❤</view>
+      <text class="env-names">杨亦富 ❤ 杨静静</text>
+      <text class="env-date">2027 . 01 . 23</text>
+      <text class="env-sub">遇见你，是我最浪漫的一章</text>
+    </view>
+    <view class="env-flap {{envelopeOpen ? 'open' : ''}}"></view>
+    <view class="env-pocket"></view>
+  </view>
+  <button class="open-btn" bindtap="openEnvelope">开 启 邀 请 函</button>
 </view>
 
-<!-- 爱心Canvas -->
-<canvas type="2d" id="heartCanvas" class="heart-canvas"></canvas>
+<view class="main-wrap">
+
+  <!-- 幕1 封面 -->
+  <view class="scene">
+    <view class="ornament">❦</view>
+    <view class="cover-names">杨亦富 ❤ 杨静静</view>
+    <text class="cover-date">2027 . 01 . 23 · 农历腊月十六</text>
+    <text class="cover-sub">遇见你，是我最浪漫的一章</text>
+    <view class="cover-photo"><image src="/images/cover.jpg" mode="aspectFill" class="cover-img" /></view>
+  </view>
+
+  <!-- 幕2 幸福相册 -->
+  <view class="scene">
+    <text class="sec-title">幸 福 瞬 间</text>
+    <view class="ornament">❦</view>
+    <view class="photo-list">
+      <view class="photo-card {{flippedList[index] ? 'flipped' : ''}}" wx:for="{{photos}}" wx:key="index" bindtap="previewPhoto" data-idx="{{index}}">
+        <image src="{{item.jpg}}" mode="aspectFill" class="photo-img" lazy-load />
+        <view class="photo-cap"><text>{{item.caption}}</text></view>
+      </view>
+    </view>
+    <text class="photo-hint">📸 点击照片可放大</text>
+  </view>
+
+  <!-- 幕3 誓言 -->
+  <view class="scene pink">
+    <text class="sec-title">我 们 的 誓 言</text>
+    <view class="ornament">❦</view>
+    <view class="vows-grid">
+      <view class="vow-card">
+        <text class="vow-label">🤵 新郎</text>
+        <text class="vow-name">杨亦富</text>
+        <text class="vow-text">{{groomVow}}</text>
+      </view>
+      <view class="vow-card">
+        <text class="vow-label">👰 新娘</text>
+        <text class="vow-name">杨静静</text>
+        <text class="vow-text">{{brideVow}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 幕4 婚礼邀请 -->
+  <view class="scene">
+    <text class="sec-title">婚 礼 邀 请</text>
+    <view class="ornament">❦</view>
+    <view class="info-card">
+      <view class="info-row"><text class="info-icon">📅</text><text class="info-label">日期</text><text class="info-val">2027年1月23日（周六）· 腊月十六</text></view>
+      <view class="info-row"><text class="info-icon">⏰</text><text class="info-label">仪式</text><text class="info-val">上午 10:18</text></view>
+      <view class="info-row"><text class="info-icon">📍</text><text class="info-label">地点</text><text class="info-val">{{venue}}</text></view>
+      <view class="info-row"><text class="info-icon">🍽️</text><text class="info-label">婚宴</text><text class="info-val">中午 12:00</text></view>
+    </view>
+    <view class="info-btns">
+      <button class="btn btn-gold" bindtap="copyAddress">📋 复制地址</button>
+      <button class="btn btn-ghost" bindtap="openMap">🗺️ 一键导航</button>
+    </view>
+  </view>
+
+  <!-- 幕5 倒计时 -->
+  <view class="scene pink">
+    <text class="sec-title">婚 礼 倒 计 时</text>
+    <view class="ornament">❦</view>
+    <text class="sec-sub">{{cdSubtitle}}</text>
+    <view class="countdown">
+      <view class="cd-box"><text class="cd-num">{{cd.days}}</text><text class="cd-label">天</text></view>
+      <view class="cd-box"><text class="cd-num">{{cd.hours}}</text><text class="cd-label">时</text></view>
+      <view class="cd-box"><text class="cd-num">{{cd.mins}}</text><text class="cd-label">分</text></view>
+      <view class="cd-box"><text class="cd-num">{{cd.secs}}</text><text class="cd-label">秒</text></view>
+    </view>
+  </view>
+
+  <!-- 幕6 结尾 + 祝福墙 -->
+  <view class="scene">
+    <text class="ending-heart">❤</text>
+    <text class="ending-text">愿往后余生，三餐四季，皆有你相伴</text>
+    <view class="info-btns">
+      <button class="btn btn-gold" bindtap="openMap">🗺️ 导航到场</button>
+      <button class="btn btn-ghost" open-type="share">📤 分享请柬</button>
+    </view>
+    <text class="sec-sub" style="margin-top: 30rpx;">杨亦富 ❤ 杨静静 · 2027.01.23</text>
+  </view>
+
+  <!-- 祝福墙 -->
+  <view class="scene">
+    <text class="sec-title">祝 福 墙</text>
+    <view class="ornament">❦</view>
+    <text class="sec-sub">留下一句祝福，让我们的婚礼多一份见证</text>
+    <view class="blessing-form">
+      <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image wx:if="{{avatarUrl}}" src="{{avatarUrl}}" class="avatar-preview" mode="aspectFill" />
+        <text wx:else>👤 选个头像（可选）</text>
+      </button>
+      <input placeholder="您的名字" value="{{blessName}}" bindinput="onNameInput" maxlength="20" />
+      <textarea placeholder="想对我们说的话……" value="{{blessMsg}}" bindinput="onMsgInput" maxlength="200" />
+      <button class="btn btn-gold" bindtap="submitBlessing">💝 送 出 祝 福</button>
+    </view>
+    <view class="blessing-list">
+      <view class="blessing-item" wx:for="{{blessings}}" wx:key="index">
+        <view class="b-head">
+          <image wx:if="{{item.avatar}}" src="{{item.avatar}}" class="b-avatar" mode="aspectFill" />
+          <view wx:else class="b-avatar b-avatar-default">🧧</view>
+          <text class="b-name">{{item.name}}</text>
+        </view>
+        <text class="b-msg">{{item.msg}}</text>
+        <text class="b-time">{{item.time}}</text>
+      </view>
+    </view>
+    <text class="visit-count">{{visitText}}</text>
+  </view>
+
+</view>
 
 <!-- 音乐按钮 -->
 <view class="music-btn {{musicPlaying ? 'music-spin' : ''}}" bindtap="toggleMusic">
   <text>{{musicPlaying ? '🎵' : '🔇'}}</text>
 </view>
 
-<!-- 滚动进度条 -->
-<view class="progress-bar">
-  <view class="progress-fill" style="width:{{scrollPercent}}%"></view>
-</view>
-
-<view class="main-wrap" bindtouchstart="pauseAutoScroll">
-
-  <!-- 1. 封面（照片背景） -->
-  <view class="scene cover-scene">
-    <image class="cover-photo" src="/images/cover.jpg" mode="aspectFill" />
-    <view class="cover-mask"></view>
-    <view class="cover-inner">
-      <text class="cover-label">WEDDING INVITATION</text>
-      <view class="cover-names">杨亦富<text class="cover-amp">❤</text>杨静静</view>
-      <text class="cover-date">2027 . 01 . 23</text>
-      <text class="cover-sub">遇见你，是我最浪漫的一章</text>
-    </view>
-    <text class="cover-scroll">⌄</text>
-  </view>
-
-  <!-- 分隔线 -->
-  <view class="divider"><text>❦</text></view>
-
-  <!-- 2. 照片 · 长图全宽 -->
-  <view class="scene">
-    <text class="sec-title">我 们 的 婚 纱 照</text>
-    <view class="ornament">❦</view>
-    <text class="sec-subtitle">2026年12月 · 镜头里的我们</text>
-    <view class="photo-list">
-      <view class="photo-full {{flippedList[index] ? 'flipped' : ''}}" wx:for="{{photos}}" wx:key="index" bindtap="previewPhoto" data-idx="{{index}}">
-        <image src="{{item.jpg}}" mode="widthFix" class="photo-full-img" lazy-load />
-        <view class="photo-full-cap">
-          <text class="photo-full-cap-text">{{item.caption}}</text>
-        </view>
-      </view>
-    </view>
-  </view>
-
-  <view class="divider"><text>❦</text></view>
-
-  <!-- 3. 誓言 -->
-  <view class="scene">
-    <view class="glass-card">
-      <text class="sec-title">我 们 的 誓 言</text>
-      <view class="ornament">❦</view>
-      <view class="vows-grid">
-        <view class="vow-card">
-          <text class="vow-label">🤵 新郎</text>
-          <text class="vow-name">杨亦富</text>
-          <text class="vow-text">{{groomVow}}</text>
-        </view>
-        <view class="vow-card">
-          <text class="vow-label">👰 新娘</text>
-          <text class="vow-name">杨静静</text>
-          <text class="vow-text">{{brideVow}}</text>
-        </view>
-      </view>
-    </view>
-  </view>
-
-  <view class="divider"><text>❦</text></view>
-
-  <!-- 7. 婚礼详情 -->
-  <view class="scene">
-    <view class="glass-card">
-      <text class="sec-title">婚 礼 信 息</text>
-      <view class="ornament">❦</view>
-      <view class="detail-list">
-        <view class="d-row"><text class="d-icon">📅</text><text class="d-label">日期</text><text class="d-val">2027年1月23日（周六）· 腊月十六</text></view>
-        <view class="d-row"><text class="d-icon">⏰</text><text class="d-label">仪式</text><text class="d-val">上午 10:18</text></view>
-        <view class="d-row"><text class="d-icon">📍</text><text class="d-label">地点</text><text class="d-val">{{venue}}</text></view>
-        <view class="d-row"><text class="d-icon">🍽️</text><text class="d-label">婚宴</text><text class="d-val">中午 12:00</text></view>
-      </view>
-      <view class="detail-btns">
-        <button class="btn-copy" bindtap="copyAddress">📋 复制地址</button>
-        <button class="btn-map" bindtap="openMap">🗺️ 一键导航</button>
-      </view>
-    </view>
-  </view>
-
-  <view class="divider"><text>❦</text></view>
-
-  <!-- 8. 祝福墙 -->
-  <view class="scene">
-    <view class="glass-card">
-      <text class="sec-title">祝 福 墙</text>
-      <view class="ornament">❦</view>
-      <text class="sec-subtitle">留下一句祝福，让我们的婚礼多一份见证</text>
-      <view class="blessing-form">
-        <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
-          <image wx:if="{{avatarUrl}}" src="{{avatarUrl}}" class="avatar-preview" mode="aspectFill" />
-          <text wx:else>👤 选个头像（可选）</text>
-        </button>
-        <input placeholder="您的名字" value="{{blessName}}" bindinput="onNameInput" maxlength="20" />
-        <textarea placeholder="想对我们说的话……" value="{{blessMsg}}" bindinput="onMsgInput" maxlength="200" />
-        <button class="btn-submit" bindtap="submitBlessing">💝 送 出 祝 福</button>
-      </view>
-      <view class="blessing-list">
-        <view class="blessing-item" wx:for="{{blessings}}" wx:key="index">
-          <view class="b-head">
-            <image wx:if="{{item.avatar}}" src="{{item.avatar}}" class="b-avatar" mode="aspectFill" />
-            <view wx:else class="b-avatar b-avatar-default">🧧</view>
-            <text class="b-name">{{item.name}}</text>
-          </view>
-          <text class="b-msg">{{item.msg}}</text>
-          <text class="b-time">{{item.time}}</text>
-        </view>
-      </view>
-    </view>
-  </view>
-
-  <!-- 底部 -->
-  <view class="footer">
-    <text class="end-xi" bindtap="onEndXiTap">囍</text>
-    <text class="names-sm">杨亦富 ❤ 杨静静</text>
-    <text class="motto">2024.10.04 相遇 · 2024.11.25 相爱 · 2027.01.23 成家</text>
-    <text class="motto motto-sm">两个人 · 一辈子</text>
-    <text class="visit-count">{{visitText}}</text>
-  </view>
-
-</view>
+<!-- 粒子 Canvas -->
+<canvas type="2d" id="particleCanvas" class="particle-canvas"></canvas>
