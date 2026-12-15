@@ -55,8 +55,8 @@ page { background: linear-gradient(180deg, #FBF7F0 0%, #F7EEE3 50%, #F6ECE1 100%
 
 /* === 照片 · 长图全宽 === */
 .photo-list { width: 100%; max-width: 560rpx; }
-.photo-full { position: relative; margin-bottom: 28rpx; border-radius: 20rpx; overflow: hidden; box-shadow: 0 16rpx 40rpx rgba(120,90,60,0.13); animation: photoIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-@keyframes photoIn { from { opacity: 0; transform: scale(0.85) translateY(30rpx); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.photo-full { position: relative; margin-bottom: 28rpx; border-radius: 20rpx; overflow: hidden; box-shadow: 0 16rpx 40rpx rgba(120,90,60,0.13); transform: scaleX(0); opacity: 0; transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease; }
+.photo-full.flipped { transform: scaleX(1); opacity: 1; }
 .photo-full-img { width: 100%; display: block; }
 .photo-full-cap { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(40,25,18,0.5)); padding: 46rpx 24rpx 20rpx; }
 .photo-full-cap-text { color: #fff; font-size: 27rpx; letter-spacing: 3rpx; }

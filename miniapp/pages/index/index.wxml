@@ -44,7 +44,7 @@
     <view class="ornament">❦</view>
     <text class="sec-subtitle">2026年12月 · 镜头里的我们</text>
     <view class="photo-list">
-      <view class="photo-full" wx:for="{{photos}}" wx:key="index" bindtap="previewPhoto" data-idx="{{index}}">
+      <view class="photo-full {{flippedList[index] ? 'flipped' : ''}}" wx:for="{{photos}}" wx:key="index" bindtap="previewPhoto" data-idx="{{index}}">
         <image src="{{item.jpg}}" mode="widthFix" class="photo-full-img" lazy-load />
         <view class="photo-full-cap">
           <text class="photo-full-cap-text">{{item.caption}}</text>

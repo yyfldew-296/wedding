@@ -9,6 +9,7 @@ Page({
     cdSubtitle: '每一天，都在靠近我们的家',
     visitText: '',
     avatarUrl: '',
+    flippedList: [],
     venue: '贵州省铜仁市松桃苗族自治县乌罗镇杨立掌',
     photos: [
       { jpg: '/images/w2.jpg', caption: '团扇石榴，许你一生' },
@@ -39,6 +40,7 @@ Page({
     this.initBlessings();
     this.recordVisit();
     this.startAutoScroll();
+    this.initPhotoFlip();
     // 开启分享
     wx.showShareMenu({ withShareTicket: true, menus: ['shareAppMessage', 'shareTimeline'] });
   },
@@ -181,6 +183,21 @@ Page({
     this._autoPaused = true;
     if (this._autoResumeTimer) clearTimeout(this._autoResumeTimer);
     this._autoResumeTimer = setTimeout(() => { this._autoPaused = false; }, 8000);
+  },
+
+  // ===== 图片翻转入场 =====
+  initPhotoFlip() {
+    const observer = wx.createIntersectionObserver(this);
+    observer.relativeToViewport().observe('.photo-full', (res) => {
+      if (res.intersectionRatio > 0 && res.dataset && res.dataset.idx !== undefined) {
+        const idx = res.dataset.idx;
+        if (!this.data.flippedList[idx]) {
+          const flippedList = this.data.flippedList.slice();
+          flippedList[idx] = true;
+          this.setData({ flippedList });
+        }
+      }
+    });
   },
 
   // ===== 照片预览（小程序原生） =====
