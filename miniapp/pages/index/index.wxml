@@ -20,7 +20,7 @@
   <view class="progress-fill" style="width:{{scrollPercent}}%"></view>
 </view>
 
-<view class="main-wrap">
+<view class="main-wrap" bindtouchstart="pauseAutoScroll">
 
   <!-- 1. 封面（照片背景） -->
   <view class="scene cover-scene">
