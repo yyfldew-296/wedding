@@ -158,7 +158,7 @@ Page({
 
   // ===== 图片 3D 翻转入场 =====
   initPhotoFlip() {
-    const observer = wx.createIntersectionObserver(this);
+    const observer = wx.createIntersectionObserver(this, { observeAll: true });
     observer.relativeToViewport().observe('.photo-card', (res) => {
       if (res.intersectionRatio > 0 && res.dataset && res.dataset.idx !== undefined) {
         const idx = res.dataset.idx;
