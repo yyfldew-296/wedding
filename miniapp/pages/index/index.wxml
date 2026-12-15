@@ -1,19 +1,16 @@
 <!-- 奶油风婚礼请柬 -->
 
-<!-- 信封开场 -->
-<view class="envelope-overlay" wx:if="{{!opened}}">
-  <view class="op-label">WEDDING INVITATION</view>
-  <view class="envelope">
-    <view class="env-card {{envelopeOpen ? 'rise' : ''}}">
-      <view class="env-seal">❤</view>
-      <text class="env-names">杨亦富 ❤ 杨静静</text>
-      <text class="env-date">2027 . 01 . 23</text>
-      <text class="env-sub">遇见你，是我最浪漫的一章</text>
-    </view>
-    <view class="env-flap {{envelopeOpen ? 'open' : ''}}"></view>
-    <view class="env-pocket"></view>
+<!-- 开场：照片封面 -->
+<view class="opening {{openingOut ? 'out' : ''}}" wx:if="{{!opened}}">
+  <image class="op-photo" src="/images/cover.jpg" mode="aspectFill" />
+  <view class="op-mask"></view>
+  <view class="op-content">
+    <text class="op-label">WEDDING INVITATION</text>
+    <view class="op-names">杨亦富<span class="op-amp">❤</span>杨静静</view>
+    <text class="op-date">2027 . 01 . 23</text>
+    <text class="op-sub">遇见你，是我最浪漫的一章</text>
   </view>
-  <button class="open-btn" bindtap="openEnvelope">开 启 邀 请 函</button>
+  <button class="open-btn" bindtap="openInvitation">开 启 我 们 的 幸 福 故 事</button>
 </view>
 
 <view class="main-wrap">

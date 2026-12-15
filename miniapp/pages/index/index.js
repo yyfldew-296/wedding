@@ -3,7 +3,7 @@ const app = getApp();
 Page({
   data: {
     opened: false,
-    envelopeOpen: false,
+    openingOut: false,
     musicPlaying: false,
     cd: { days: '00', hours: '00', mins: '00', secs: '00' },
     cdSubtitle: '每一天，都在靠近我们的家',
@@ -50,15 +50,15 @@ Page({
     if (this.data._particleTimer) clearTimeout(this.data._particleTimer);
   },
 
-  // ===== 信封开场 =====
-  openEnvelope() {
-    if (this.data.envelopeOpen) return;
-    this.setData({ envelopeOpen: true });
+  // ===== 照片封面开场 =====
+  openInvitation() {
+    if (this.data.openingOut) return;
+    this.setData({ openingOut: true });
     // 用户手势触发时开始播放音乐
     this.toggleMusic();
     setTimeout(() => {
       this.setData({ opened: true });
-    }, 1800);
+    }, 800);
   },
 
   // ===== 音乐 =====
