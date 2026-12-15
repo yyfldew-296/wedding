@@ -32,7 +32,7 @@
     <text class="sec-title">幸 福 瞬 间</text>
     <view class="ornament">❦</view>
     <view class="photo-list">
-      <view class="photo-card {{flippedList[index] ? 'flipped' : ''}}" wx:for="{{photos}}" wx:key="index" bindtap="previewPhoto" data-idx="{{index}}">
+      <view class="photo-card from-{{index % 2 == 0 ? 'left' : 'right'}} {{flippedList[index] ? 'flipped' : ''}}" wx:for="{{photos}}" wx:key="index" bindtap="previewPhoto" data-idx="{{index}}">
         <image src="{{item.jpg}}" mode="widthFix" class="photo-img" lazy-load />
         <view class="photo-cap"><text>{{item.caption}}</text></view>
       </view>
