@@ -1,6 +1,6 @@
 <!-- 奶油风婚礼请柬 -->
 
-<view class="main-wrap" bindtouchstart="pauseAutoScroll">
+<view class="main-wrap">
 
   <!-- 幕1 封面（全屏照片） -->
   <view class="scene cover-scene">
