@@ -43,6 +43,18 @@
     <text class="photo-hint">📸 点击照片可放大</text>
   </view>
 
+  <!-- 我们的日常 -->
+  <view class="scene">
+    <text class="sec-title">我 们 的 日 常</text>
+    <view class="ornament">❦</view>
+    <view class="life-grid">
+      <view class="life-item" wx:for="{{life}}" wx:key="index">
+        <image src="{{item.img}}" mode="aspectFill" class="life-img" lazy-load />
+        <text class="life-cap">{{item.cap}}</text>
+      </view>
+    </view>
+  </view>
+
   <!-- 幕3 誓言 -->
   <view class="scene pink">
     <text class="sec-title">我 们 的 誓 言</text>

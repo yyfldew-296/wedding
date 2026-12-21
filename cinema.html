@@ -73,6 +73,12 @@ canvas { display: block; }
 .story-title { font-family: var(--serif, serif); font-size: 1.1rem; color: var(--gold-deep); letter-spacing: 3px; margin-top: 14px; display: block; }
 .story-text { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.8; margin-top: 6px; letter-spacing: 1px; }
 
+/* 我们的日常 */
+.life-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; max-width: 560px; margin-top: 20px; }
+.life-item { position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 14px 34px rgba(120,90,60,0.14); }
+.life-item img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }
+.life-cap { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 10px 8px; background: linear-gradient(transparent, rgba(0,0,0,0.55)); color: #fff; font-size: 0.8rem; letter-spacing: 1px; text-align: center; }
+
 /* 3D 旋转相册（轮播） */
 .carousel-scene { perspective: 1300px; width: 100%; height: 420px; display: flex; justify-content: center; align-items: center; margin-top: 20px; }
 .carousel { position: relative; width: 190px; height: 250px; transform-style: preserve-3d; animation: carouselSpin 36s linear infinite; }
@@ -190,6 +196,12 @@ canvas { display: block; }
     <p class="photo-hint reveal">📸 点击照片可放大 · 触碰可暂停旋转</p>
   </section>
 
+  <section class="scene">
+    <div class="sec-title reveal">我 们 的 日 常</div>
+    <div class="ornament reveal">❦</div>
+    <div class="life-grid" id="life-grid"></div>
+  </section>
+
   <section class="scene pink">
     <div class="sec-title reveal">我 们 的 誓 言</div>
     <div class="ornament reveal">❦</div>
@@ -275,13 +287,34 @@ const PHOTOS = [
   { src: 'photos/w11.jpg', caption: '白礼帽珍珠链，最温柔一眼' },
 ];
 const STORY = [
-  { img: 'photos/story-school.jpg', title: '初中 · 同窗', text: '初三那年，我们在一间教室，一句话也没说过。' },
-  { img: 'photos/story-letter.jpg', title: '十年 · 无联系', text: '两条平行线，各自走了十年。' },
-  { img: 'photos/story-xiamen.jpg', title: '厦门 · 重逢', text: '2024.10.04，她推门进来的那一秒，命运转了弯。' },
-  { img: 'photos/story-lot.jpg', title: '庙里 · 大吉', text: '我求得一支「大吉」——我想跟她有一段姻缘。' },
-  { img: 'photos/story-gift.jpg', title: '温柔 · 心动', text: '递过去的那杯椰子水，让她第一次觉得可以依赖。' },
-  { img: 'photos/story-temple.jpg', title: '求签 · 晚霞', text: '土地庙的晚霞，见证了那支大吉签。' },
-  { img: 'photos/story-anniversary.jpg', title: '相爱 · 100天', text: '2024.11.25，我们在一起了。' },
+  { img: 'photos/story-school.jpg', title: '01 · 初次相遇', text: '初三那年，我们在一间教室，一句话也没说过。' },
+  { img: 'photos/story-firstdate.jpg', title: '02 · 第一次约会', text: '厦门正式约会，抓娃娃一发就中。' },
+  { img: 'photos/story-xiamen.jpg', title: '03 · 第一次旅行', text: '厦门，海风把命运吹向了彼此。' },
+  { img: 'photos/story-ferris.jpg', title: '04 · 重要纪念日', text: '深圳100天，摩天轮上的约定。' },
+  { img: 'photos/story-proposal1.jpg', title: '05 · 求婚时刻', text: '你抱着花，我许下一生。' },
+  { img: 'photos/w9.jpg', title: '06 · 决定共度一生', text: '从今天起，你就是我的余生。' },
+];
+const LIFE = [
+  { img: 'photos/life-tea.jpg', cap: '一起吃早茶' },
+  { img: 'photos/life-bus.jpg', cap: '公交车的快乐' },
+  { img: 'photos/life-food1.jpg', cap: '自制辣子鸡' },
+  { img: 'photos/life-food2.jpg', cap: '自制酸汤火锅' },
+  { img: 'photos/life-ikea.jpg', cap: '一起逛宜家' },
+  { img: 'photos/life-wenheyou.jpg', cap: '文和友游玩' },
+  { img: 'photos/life-bay.jpg', cap: '深圳湾散步' },
+  { img: 'photos/life-pottery1.jpg', cap: '陶瓷店抓拍' },
+  { img: 'photos/life-meme.jpg', cap: '日常表情包' },
+  { img: 'photos/life-pottery2.jpg', cap: '逛陶瓷老店' },
+  { img: 'photos/story-date1.jpg', cap: '厦门元旦' },
+  { img: 'photos/story-date2.jpg', cap: '逛老图书店' },
+  { img: 'photos/story-proposal2.jpg', cap: '求婚礼物' },
+  { img: 'photos/story-proposal3.jpg', cap: '小猪礼物' },
+  { img: 'photos/story-zhuhai.jpg', cap: '珠海海边' },
+  { img: 'photos/story-gift.jpg', cap: '你准备的礼物' },
+  { img: 'photos/story-anniversary.jpg', cap: '100天晚餐' },
+  { img: 'photos/story-letter.jpg', cap: '写信封面' },
+  { img: 'photos/story-temple.jpg', cap: '求签晚霞' },
+  { img: 'photos/story-lot.jpg', cap: '大吉签' },
 ];
 let currentPhotoIdx = 0;
 
@@ -340,6 +373,19 @@ function renderStory() {
   observeReveals(list);
 }
 renderStory();
+
+// ===== 我们的日常 =====
+function renderLife() {
+  const grid = document.getElementById('life-grid');
+  grid.innerHTML = LIFE.map(l => `
+    <div class="life-item reveal">
+      <img src="${l.img}" alt="${l.cap}" loading="lazy">
+      <div class="life-cap">${l.cap}</div>
+    </div>
+  `).join('');
+  observeReveals(grid);
+}
+renderLife();
 
 // ===== 3D 旋转相册 =====
 function renderCarousel() {
