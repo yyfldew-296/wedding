@@ -35,7 +35,7 @@ Page({
       { img: '/images/life-tea.jpg', cap: '一起吃早茶' },
       { img: '/images/life-bus.jpg', cap: '公交车的快乐' },
       { img: '/images/life-food1.jpg', cap: '自制辣子鸡' },
-      { img: '/images/life-food2.jpg', cap: '自制酸汤火锅' },
+      { img: '/images/life-food2.jpg', cap: '酸汤火锅' },
       { img: '/images/life-ikea.jpg', cap: '一起逛宜家' },
       { img: '/images/life-wenheyou.jpg', cap: '文和友游玩' },
       { img: '/images/life-bay.jpg', cap: '深圳湾散步' },
