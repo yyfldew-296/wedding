@@ -11,7 +11,7 @@
         <image wx:if="{{signinAvatar}}" src="{{signinAvatar}}" class="auth-avatar" mode="aspectFill" />
         <view wx:else class="auth-avatar-ph">＋</view>
       </button>
-      <input class="auth-name" type="nickname" placeholder="填写你的昵称" value="{{signinName}}" bindinput="onSigninNameInput" />
+      <input class="auth-name" type="nickname" placeholder="填写你的昵称" bindinput="onSigninNameInput" bindblur="onSigninNameInput" bindconfirm="onSigninNameInput" bindnicknamereview="onSigninNameInput" />
       <button class="auth-confirm" bindtap="submitSignin">确定</button>
       <text class="auth-skip" bindtap="skipSignin">暂不，直接浏览</text>
     </view>

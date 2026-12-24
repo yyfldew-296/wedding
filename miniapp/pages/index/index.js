@@ -318,6 +318,7 @@ Page({
       this.setData({ showAuth: false });
       wx.showToast({ title: '欢迎你 ❤', icon: 'success' });
     } catch (e) {
+      console.error('签到失败', e);
       wx.showToast({ title: '签到失败，请稍后再试', icon: 'none' });
     }
   },
