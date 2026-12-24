@@ -41,9 +41,9 @@ exports.main = async (event, context) => {
     try {
       const signRes = await db.collection('visitors').limit(1000).get();
       (signRes.data || []).forEach(v => {
-        if (v._openid) {
-          if (v.name) nameMap[v._openid] = v.name;
-          if (v.avatar) avatarMap[v._openid] = v.avatar;
+        if (v.openid) {
+          if (v.name) nameMap[v.openid] = v.name;
+          if (v.avatar) avatarMap[v.openid] = v.avatar;
         }
       });
     } catch (e) {}

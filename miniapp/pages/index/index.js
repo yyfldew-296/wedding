@@ -327,7 +327,6 @@ Page({
       return;
     }
     try {
-      const db = wx.cloud.database();
       let avatarFileID = '';
       if (signinAvatar) {
         const ext = (signinAvatar.split('.').pop() || 'png').toLowerCase();
@@ -337,7 +336,10 @@ Page({
           avatarFileID = up.fileID;
         } catch (e) {}
       }
-      await db.collection('visitors').add({ data: { name: signinName.trim(), avatar: avatarFileID, createdAt: db.serverDate() } });
+      const res = await wx.cloud.callFunction({ name: 'signIn', data: { name: signinName.trim(), avatar: avatarFileID } });
+      if (!res.result || !res.result.ok) {
+        throw new Error((res.result && res.result.error) || '签到失败');
+      }
       wx.setStorageSync('signedIn', true);
       this.setData({ showAuth: false });
       wx.showToast({ title: '欢迎你 ❤', icon: 'success' });
