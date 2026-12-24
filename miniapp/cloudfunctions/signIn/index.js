@@ -9,6 +9,12 @@ exports.main = async (event) => {
   const avatar = event.avatar || '';
   if (!name) return { ok: false, error: '名字为空' };
   try {
+    // 确保集合存在（不存在则创建）
+    try {
+      await db.createCollection('visitors');
+    } catch (e) {
+      // 已存在则忽略
+    }
     // 同一 openid 只保留一条（已存在则更新）
     const existing = await db.collection('visitors').where({ openid: OPENID }).get();
     if (existing.data && existing.data.length > 0) {
