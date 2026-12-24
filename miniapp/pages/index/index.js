@@ -76,9 +76,6 @@ Page({
   },
 
   onLoad() {
-    if (wx.getStorageSync('signedIn')) {
-      this.setData({ showAuth: false });
-    }
     this.initMusic();
     this.startParticles();
     this.startCountdown();
@@ -275,7 +272,9 @@ Page({
       const res = await wx.cloud.callFunction({ name: 'getStats' });
       const data = res.result || {};
       const n = data.uniqueVisitors || 0;
-      this.setData({ visitText: '已有 ' + n + ' 位来宾 · 共同见证' });
+      const patch = { visitText: '已有 ' + n + ' 位来宾 · 共同见证' };
+      if (data.signedIn) patch.showAuth = false;
+      this.setData(patch);
     } catch (e) {
       this.setData({ visitText: '' });
     }
@@ -340,7 +339,6 @@ Page({
       if (!res.result || !res.result.ok) {
         throw new Error((res.result && res.result.error) || '签到失败');
       }
-      wx.setStorageSync('signedIn', true);
       this.setData({ showAuth: false });
       wx.showToast({ title: '欢迎你 ❤', icon: 'success' });
     } catch (e) {

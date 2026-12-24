@@ -56,9 +56,17 @@ exports.main = async (event, context) => {
       lastVisit: map[oid].lastVisit ? map[oid].lastVisit.getTime() : null
     })).sort((a, b) => b.count - a.count);
 
+    // 当前用户是否已签到
+    let signedIn = false;
+    try {
+      const mySign = await db.collection('visitors').where({ openid: OPENID }).get();
+      signedIn = mySign.data && mySign.data.length > 0;
+    } catch (e) {}
+
     return {
       authorized,
       openid: OPENID,
+      signedIn,
       totalVisits: visits.length,
       uniqueVisitors: persons.length,
       persons: authorized ? persons : null   // 明细仅管理员可见
