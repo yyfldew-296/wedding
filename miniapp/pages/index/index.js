@@ -19,7 +19,6 @@ Page({
       { jpg: CLOUD + 'p4.jpg', caption: '庭院绿意，一袭红旗袍' },
       { jpg: CLOUD + 'p5.jpg', caption: '红墙之下，古典大气' },
       { jpg: CLOUD + 'p6.jpg', caption: '大喜字下，古韵满满' },
-      { jpg: CLOUD + 'p7.jpg', caption: '白帽薄纱，法式温柔' },
       { jpg: CLOUD + 'p8.jpg', caption: '城堡草坪，像童话一样' },
       { jpg: CLOUD + 'p9.jpg', caption: '林间白纱，清新复古' },
       { jpg: CLOUD + 'p10.jpg', caption: '轻扶帽檐，甜美温柔' },
