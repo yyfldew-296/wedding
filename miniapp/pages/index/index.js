@@ -288,15 +288,30 @@ Page({
   // ===== 签到留名 =====
   onSigninChooseAvatar(e) {
     this.setData({ signinAvatar: e.detail.avatarUrl });
+    this.maybeAutoSubmit();
   },
 
   onSigninNameInput(e) {
     this.setData({ signinName: e.detail.value });
   },
 
+  onSigninBlur(e) {
+    if (e.detail && e.detail.value) this.setData({ signinName: e.detail.value });
+    this.maybeAutoSubmit();
+  },
+
   onSigninConfirm(e) {
     if (e.detail && e.detail.value) this.setData({ signinName: e.detail.value });
-    this.submitSignin();
+    this.maybeAutoSubmit();
+  },
+
+  maybeAutoSubmit() {
+    const { signinName, signinAvatar, showAuth } = this.data;
+    if (this._submitting || !showAuth) return;
+    if (signinName.trim() && signinAvatar) {
+      this._submitting = true;
+      this.submitSignin();
+    }
   },
 
   noop() {},
@@ -328,6 +343,7 @@ Page({
       wx.showToast({ title: '欢迎你 ❤', icon: 'success' });
     } catch (e) {
       console.error('签到失败', e);
+      this._submitting = false;
       wx.showToast({ title: '签到失败，请稍后再试', icon: 'none' });
     }
   },
