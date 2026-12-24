@@ -10,7 +10,7 @@ Page({
     avatarUrl: '',
     signinName: '',
     signinAvatar: '',
-    signedIn: false,
+    showAuth: true,
     flippedList: [],
     venue: '贵州省铜仁市松桃苗族自治县乌罗镇杨立掌组',
     photos: [
@@ -291,8 +291,10 @@ Page({
     this.setData({ signinName: e.detail.value });
   },
 
+  noop() {},
+
   skipSignin() {
-    this.setData({ signedIn: true });
+    this.setData({ showAuth: false });
   },
 
   async submitSignin() {
@@ -313,8 +315,8 @@ Page({
         } catch (e) {}
       }
       await db.collection('visitors').add({ data: { name: signinName.trim(), avatar: avatarFileID, createdAt: db.serverDate() } });
-      this.setData({ signedIn: true });
-      wx.showToast({ title: '签到成功 ❤', icon: 'success' });
+      this.setData({ showAuth: false });
+      wx.showToast({ title: '欢迎你 ❤', icon: 'success' });
     } catch (e) {
       wx.showToast({ title: '签到失败，请稍后再试', icon: 'none' });
     }
