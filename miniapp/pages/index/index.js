@@ -76,6 +76,9 @@ Page({
   },
 
   onLoad() {
+    if (wx.getStorageSync('signedIn')) {
+      this.setData({ showAuth: false });
+    }
     this.initMusic();
     this.startParticles();
     this.startCountdown();
@@ -291,6 +294,11 @@ Page({
     this.setData({ signinName: e.detail.value });
   },
 
+  onSigninConfirm(e) {
+    if (e.detail && e.detail.value) this.setData({ signinName: e.detail.value });
+    this.submitSignin();
+  },
+
   noop() {},
 
   skipSignin() {
@@ -315,6 +323,7 @@ Page({
         } catch (e) {}
       }
       await db.collection('visitors').add({ data: { name: signinName.trim(), avatar: avatarFileID, createdAt: db.serverDate() } });
+      wx.setStorageSync('signedIn', true);
       this.setData({ showAuth: false });
       wx.showToast({ title: '欢迎你 ❤', icon: 'success' });
     } catch (e) {
