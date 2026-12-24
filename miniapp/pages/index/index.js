@@ -12,7 +12,6 @@ Page({
     photos: [
       { jpg: '/images/p1.jpg', caption: '海边，你轻托我的脸颊' },
       { jpg: '/images/p2.jpg', caption: '海风里，你从身后抱住我' },
-      { jpg: '/images/p3.jpg', caption: '红底喜字，俏皮眨眼' },
       { jpg: '/images/p4.jpg', caption: '庭院绿意，一袭红旗袍' },
       { jpg: '/images/p5.jpg', caption: '红墙之下，古典大气' },
       { jpg: '/images/p6.jpg', caption: '大喜字下，古韵满满' },
