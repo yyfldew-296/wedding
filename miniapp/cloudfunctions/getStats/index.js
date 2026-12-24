@@ -37,6 +37,17 @@ exports.main = async (event, context) => {
       }
     });
 
+    // 签到：openid -> 名字 + 头像（优先级高于祝福墙）
+    try {
+      const signRes = await db.collection('visitors').limit(1000).get();
+      (signRes.data || []).forEach(v => {
+        if (v._openid) {
+          if (v.name) nameMap[v._openid] = v.name;
+          if (v.avatar) avatarMap[v._openid] = v.avatar;
+        }
+      });
+    } catch (e) {}
+
     const persons = Object.keys(map).map(oid => ({
       openid: oid,
       name: nameMap[oid] || '未留名',

@@ -8,6 +8,9 @@ Page({
     cdSubtitle: '每一天，都在靠近我们的家',
     visitText: '',
     avatarUrl: '',
+    signinName: '',
+    signinAvatar: '',
+    signedIn: false,
     flippedList: [],
     venue: '贵州省铜仁市松桃苗族自治县乌罗镇杨立掌组',
     photos: [
@@ -277,6 +280,44 @@ Page({
 
   onChooseAvatar(e) {
     this.setData({ avatarUrl: e.detail.avatarUrl });
+  },
+
+  // ===== 签到留名 =====
+  onSigninChooseAvatar(e) {
+    this.setData({ signinAvatar: e.detail.avatarUrl });
+  },
+
+  onSigninNameInput(e) {
+    this.setData({ signinName: e.detail.value });
+  },
+
+  skipSignin() {
+    this.setData({ signedIn: true });
+  },
+
+  async submitSignin() {
+    const { signinName, signinAvatar } = this.data;
+    if (!signinName.trim()) {
+      wx.showToast({ title: '请填写你的昵称', icon: 'none' });
+      return;
+    }
+    try {
+      const db = wx.cloud.database();
+      let avatarFileID = '';
+      if (signinAvatar) {
+        const ext = (signinAvatar.split('.').pop() || 'png').toLowerCase();
+        const cloudPath = 'avatars/' + Date.now() + '-' + Math.floor(Math.random() * 100000) + '.' + ext;
+        try {
+          const up = await wx.cloud.uploadFile({ cloudPath, filePath: signinAvatar });
+          avatarFileID = up.fileID;
+        } catch (e) {}
+      }
+      await db.collection('visitors').add({ data: { name: signinName.trim(), avatar: avatarFileID, createdAt: db.serverDate() } });
+      this.setData({ signedIn: true });
+      wx.showToast({ title: '签到成功 ❤', icon: 'success' });
+    } catch (e) {
+      wx.showToast({ title: '签到失败，请稍后再试', icon: 'none' });
+    }
   },
 
   async submitBlessing() {

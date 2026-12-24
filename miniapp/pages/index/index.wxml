@@ -17,7 +17,23 @@
     </view>
   </view>
 
-  <!-- 幕2 幸福相册（结婚照） -->
+  <!-- 幕2 签到留名 -->
+  <view class="scene" wx:if="{{!signedIn}}">
+    <text class="sec-title">签 到 留 名</text>
+    <view class="ornament">❦</view>
+    <view class="signin-card">
+      <button class="signin-avatar-btn" open-type="chooseAvatar" bindchooseavatar="onSigninChooseAvatar">
+        <image wx:if="{{signinAvatar}}" src="{{signinAvatar}}" class="signin-avatar" mode="aspectFill" />
+        <view wx:else class="signin-avatar-ph">＋</view>
+      </button>
+      <text class="signin-avatar-tip">点上方圆框选头像</text>
+      <input class="signin-name" type="nickname" placeholder="填写你的昵称" value="{{signinName}}" bindinput="onSigninNameInput" />
+      <button class="signin-submit" bindtap="submitSignin">❤ 签到，让新人知道我来过</button>
+      <text class="signin-skip" bindtap="skipSignin">先跳过</text>
+    </view>
+  </view>
+
+  <!-- 幕3 幸福相册（结婚照） -->
   <view class="scene">
     <text class="sec-title">幸 福 瞬 间</text>
     <view class="ornament">❦</view>

@@ -77,6 +77,18 @@ button.open-btn::after { border: none; }
 .story-title { display: block; font-size: 32rpx; color: #B8944E; letter-spacing: 4rpx; margin-top: 18rpx; }
 .story-text { display: block; font-size: 27rpx; color: #8A7A6E; line-height: 1.8; margin-top: 8rpx; letter-spacing: 2rpx; }
 
+/* 签到留名 */
+.signin-card { width: 100%; max-width: 560rpx; display: flex; flex-direction: column; align-items: center; }
+.signin-avatar-btn { width: 150rpx; height: 150rpx; border-radius: 50%; padding: 0; margin: 0; background: transparent; border: none; line-height: 1; }
+.signin-avatar-btn::after { border: none; }
+.signin-avatar { width: 150rpx; height: 150rpx; border-radius: 50%; border: 4rpx solid rgba(201,168,117,0.55); }
+.signin-avatar-ph { width: 150rpx; height: 150rpx; border-radius: 50%; border: 4rpx dashed #C9A875; display: flex; align-items: center; justify-content: center; font-size: 64rpx; color: #C9A875; }
+.signin-avatar-tip { font-size: 24rpx; color: #A8967E; margin-top: 14rpx; }
+.signin-name { width: 100%; text-align: center; font-size: 30rpx; color: #4A3A30; padding: 18rpx; margin-top: 24rpx; border-bottom: 2rpx solid #E6D8C2; }
+.signin-submit { margin-top: 32rpx; background: linear-gradient(135deg, #C9A875, #B8944E); color: #fff; font-size: 28rpx; border-radius: 44rpx; padding: 0 56rpx; height: 84rpx; line-height: 84rpx; }
+.signin-submit::after { border: none; }
+.signin-skip { margin-top: 22rpx; font-size: 24rpx; color: #B0A093; }
+
 /* 我们的日常 */
 .life-grid { width: 100%; max-width: 660rpx; display: flex; flex-wrap: wrap; }
 .life-item { width: 48%; margin: 1%; position: relative; border-radius: 16rpx; overflow: hidden; box-shadow: 0 16rpx 40rpx rgba(120,90,60,0.14); }
